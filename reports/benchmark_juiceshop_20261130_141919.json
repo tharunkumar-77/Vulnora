@@ -1,0 +1,175 @@
+{
+  "metadata": {
+    "timestamp": "2026-11-30T08:49:19.269941+00:00",
+    "target": "OWASP Juice Shop",
+    "report_file": "D:\\Tharun\\Python\\New dast\\reports\\latest.json",
+    "ground_truth_file": "D:\\Tharun\\Python\\New dast\\benchmark\\juiceshop_ground_truth.json"
+  },
+  "metrics": {
+    "true_positives": 8,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0
+  },
+  "per_category": {
+    "CWE-942": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "csp_missing": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "open_redirect": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "true_positives": [
+    {
+      "endpoint": "/redirect",
+      "expected": {
+        "endpoint": "/redirect",
+        "rule": "open_redirect",
+        "cwe": "CWE-601",
+        "rule_or_cwe": "open_redirect",
+        "description": "Unvalidated redirect on /redirect endpoint via parameter 'to'"
+      },
+      "observed": {
+        "rule": "open_redirect",
+        "cwe": "CWE-601",
+        "severity": "MEDIUM",
+        "param": "to",
+        "detail": "Open redirect via parameter 'to' to 'https://evil-dast-redirect.invalid/check' (HTTP 302)"
+      }
+    },
+    {
+      "endpoint": "/",
+      "expected": {
+        "endpoint": "/",
+        "rule": "csp_missing",
+        "cwe": null,
+        "rule_or_cwe": "csp_missing",
+        "description": "Missing Content-Security-Policy header on root landing page"
+      },
+      "observed": {
+        "rule": "csp_missing",
+        "cwe": null,
+        "severity": "MEDIUM",
+        "detail": "Missing Content-Security-Policy header"
+      }
+    },
+    {
+      "endpoint": "/api/Products",
+      "expected": {
+        "endpoint": "/api/Products",
+        "rule": "cors_arbitrary_origin_credentials",
+        "cwe": "CWE-942",
+        "rule_or_cwe": "CWE-942",
+        "description": "CORS misconfiguration reflecting origin with credentials enabled on REST API"
+      },
+      "observed": {
+        "rule": "cors_arbitrary_origin_credentials",
+        "cwe": "CWE-942",
+        "severity": "HIGH",
+        "detail": "CORS reflects arbitrary origin 'https://evil-dast-test.invalid' with Access-Control-Allow-Credentials: true"
+      }
+    },
+    {
+      "endpoint": "/api/Feedbacks",
+      "expected": {
+        "endpoint": "/api/Feedbacks",
+        "rule": "cors_arbitrary_origin_credentials",
+        "cwe": "CWE-942",
+        "rule_or_cwe": "CWE-942",
+        "description": "CORS misconfiguration reflecting origin with credentials enabled on REST API"
+      },
+      "observed": {
+        "rule": "cors_arbitrary_origin_credentials",
+        "cwe": "CWE-942",
+        "severity": "HIGH",
+        "detail": "CORS reflects arbitrary origin 'https://evil-dast-test.invalid' with Access-Control-Allow-Credentials: true"
+      }
+    },
+    {
+      "endpoint": "/api/Users",
+      "expected": {
+        "endpoint": "/api/Users",
+        "rule": "cors_arbitrary_origin_credentials",
+        "cwe": "CWE-942",
+        "rule_or_cwe": "CWE-942",
+        "description": "CORS misconfiguration reflecting origin with credentials enabled on REST API"
+      },
+      "observed": {
+        "rule": "cors_arbitrary_origin_credentials",
+        "cwe": "CWE-942",
+        "severity": "HIGH",
+        "detail": "CORS reflects arbitrary origin 'https://evil-dast-test.invalid' with Access-Control-Allow-Credentials: true"
+      }
+    },
+    {
+      "endpoint": "/api/SecurityQuestions",
+      "expected": {
+        "endpoint": "/api/SecurityQuestions",
+        "rule": "cors_arbitrary_origin_credentials",
+        "cwe": "CWE-942",
+        "rule_or_cwe": "CWE-942",
+        "description": "CORS misconfiguration reflecting origin with credentials enabled on REST API"
+      },
+      "observed": {
+        "rule": "cors_arbitrary_origin_credentials",
+        "cwe": "CWE-942",
+        "severity": "HIGH",
+        "detail": "CORS reflects arbitrary origin 'https://evil-dast-test.invalid' with Access-Control-Allow-Credentials: true"
+      }
+    },
+    {
+      "endpoint": "/rest/products/search",
+      "expected": {
+        "endpoint": "/rest/products/search",
+        "rule": "cors_arbitrary_origin_credentials",
+        "cwe": "CWE-942",
+        "rule_or_cwe": "CWE-942",
+        "description": "CORS misconfiguration reflecting origin with credentials enabled on search API"
+      },
+      "observed": {
+        "rule": "cors_arbitrary_origin_credentials",
+        "cwe": "CWE-942",
+        "severity": "HIGH",
+        "detail": "CORS reflects arbitrary origin 'https://evil-dast-test.invalid' with Access-Control-Allow-Credentials: true"
+      }
+    },
+    {
+      "endpoint": "/rest/user/whoami",
+      "expected": {
+        "endpoint": "/rest/user/whoami",
+        "rule": "cors_arbitrary_origin_credentials",
+        "cwe": "CWE-942",
+        "rule_or_cwe": "CWE-942",
+        "description": "CORS misconfiguration reflecting origin with credentials enabled on user API"
+      },
+      "observed": {
+        "rule": "cors_arbitrary_origin_credentials",
+        "cwe": "CWE-942",
+        "severity": "HIGH",
+        "detail": "CORS reflects arbitrary origin 'https://evil-dast-test.invalid' with Access-Control-Allow-Credentials: true"
+      }
+    }
+  ],
+  "false_positives": [],
+  "false_negatives": []
+}

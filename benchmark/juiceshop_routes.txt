@@ -1,0 +1,11 @@
+/
+/robots.txt
+/ftp
+/redirect?to=https://github.com/juice-shop/juice-shop
+/rest/products/search?q=apple
+/rest/user/whoami
+/api/Products
+/api/Feedbacks
+/api/Users
+/api/SecurityQuestions
+/metrics

@@ -1,0 +1,352 @@
+================================================================================
+                    PROJECT REPORT: DYNAMIC C++ DAST PIPELINE
+              Security Testing for CWE-614, CWE-1004 & Security Headers
+================================================================================
+
+Date: November 2026
+System: Windows / Cross-Platform
+Author: Automated Security Engineering Team
+Project Directory: d:\Tharun\Python\New dast
+
+
+================================================================================
+1. TOPIC & DOMAIN OVERVIEW
+================================================================================
+
+1.1 What is DAST?
+-----------------
+Dynamic Application Security Testing (DAST) is a "black-box" or "grey-box"
+security testing methodology where an application is analyzed while it is actively
+running. Unlike Static Application Security Testing (SAST), which inspects source
+code without execution, DAST interacts with live network endpoints, transmitting
+real HTTP requests and inspecting actual HTTP response headers, status codes, and
+cookies.
+
+1.2 Target Vulnerability Classes
+--------------------------------
+This project focuses on web application session security, transport security,
+and browser defensive headers, specifically addressing:
+
+  1. CWE-1004: Sensitive Cookie Without 'HttpOnly' Flag
+     - Severity: HIGH
+     - Description: Cookies that lack the HttpOnly attribute can be read by
+       client-side scripts (JavaScript) via `document.cookie`. If the application
+       suffers from a Cross-Site Scripting (XSS) vulnerability, attackers can steal
+       session cookies and hijack user sessions.
+     - Remediation: Every sensitive session and authentication cookie must include
+       the `HttpOnly` flag.
+
+  2. CWE-614: Sensitive Cookie in HTTPS Session Without 'Secure' Attribute
+     - Severity: HIGH
+     - Description: Cookies without the Secure attribute can be transmitted over
+       unencrypted HTTP channels. Attackers eavesdropping on network traffic
+       (man-in-the-middle attacks) can capture cookies sent in plain text.
+     - Remediation: Every sensitive session cookie must include the `Secure` flag.
+
+  3. Missing or Weak SameSite Cookie Attribute (Cross-Site Request Forgery)
+     - Severity: MEDIUM
+     - Description: The SameSite attribute controls whether cookies are sent with
+       cross-site requests. Missing SameSite, `SameSite=None` without Secure, or
+       weak `SameSite=Lax` leaves endpoints exposed to CSRF attacks.
+     - Requirement: Enforce `SameSite=Strict` for sensitive state-changing endpoints.
+
+  4. Content-Security-Policy (CSP)
+     - Severity: MEDIUM
+     - Description: Restricts the resources (scripts, images, stylesheets) that the
+       browser is allowed to load for a given page. Missing or empty CSP leaves the
+       application vulnerable to Cross-Site Scripting (XSS), data injection, and
+       clickjacking attacks.
+     - Requirement: A non-empty `Content-Security-Policy` header must be present.
+
+  5. X-Content-Type-Options (MIME Sniffing Prevention)
+     - Severity: LOW
+     - Description: Prevents browsers from MIME-sniffing a response away from the
+       declared Content-Type. Without this, browsers may execute non-executable
+       MIME types as scripts or styles.
+     - Requirement: `X-Content-Type-Options: nosniff`.
+
+  6. X-Frame-Options (Clickjacking Mitigation)
+     - Severity: MEDIUM
+     - Description: Controls whether a browser should be allowed to render a page
+       in a `<frame>`, `<iframe>`, `<embed>`, or `<object>`. Missing or invalid
+       values (such as `ALLOWALL`) leave the site vulnerable to UI redress attacks.
+     - Requirement: `X-Frame-Options: DENY` or `X-Frame-Options: SAMEORIGIN`.
+
+
+================================================================================
+2. WHAT THE PIPELINE DOES
+================================================================================
+
+This system is an automated, self-contained dynamic security scanner designed
+to test any C++ HTTP server. It requires zero third-party Python packages
+(standard library only) and no external C++ dependencies (raw sockets only).
+
+Key capabilities:
+  1. Compiles C++ Server Code:
+     Auto-detects available compilers (`clang++` or `g++`), compiles target `.cpp`
+     files to temporary executables with appropriate flags (such as `-std=c++17`
+     and `-lws2_32` for Windows Winsock), and deletes executables upon completion.
+
+  2. Dynamic Route Discovery (Multi-Vector):
+     Does NOT rely on hardcoded route lists or assumptions about server design:
+     - Static Extraction: Regex-scans C++ source code to extract route literals
+       (e.g., `"/cart"`, `"GET /api/orders"`), ignoring comments and format strings.
+     - Always Probes Root (`/`).
+     - Live Crawler: Parses HTML response bodies (`href`, `src`, `action`) and
+       HTTP 3xx `Location` redirect headers up to depth 3 to discover linked routes.
+     - User-Supplied Routes: Accepts manual route lists via `--routes` or `--routes-file`.
+     - Built-in Wordlist (Opt-in via `--wordlist`): Probes standard common paths
+       (`/login`, `/admin`, `/api`, `/health`, etc.).
+
+  3. Automated Server Lifecycle Management:
+     Finds free ephemeral ports on `127.0.0.1`, launches the server as a background
+     subprocess, verifies port readiness via TCP socket polling within a strict
+     timeout, probes all discovered routes, and ensures clean teardown (`/shutdown`
+     attempt, fallback to `terminate()` and `kill()`).
+
+  4. HTTP Security Auditing:
+     Sends real HTTP GET requests to each route without following redirects.
+     Preserves multiple `Set-Cookie` headers. Evaluates each cookie and header
+     independently. Identifies deletions (`Max-Age=0` or expired timestamps) to
+     avoid false positives.
+
+  5. Terminal & File Reporting:
+     - Formats an aligned, width-aware terminal table that never wraps or merges lines.
+     - Highlights violations with ANSI color coding on TTY terminals.
+     - Produces detailed findings sections and summary statistics.
+     - Stores structured JSON reports in `reports/` (`raw_*.json`, `report_*.json`,
+       and `latest.json`).
+
+
+================================================================================
+3. HOW IT WORKS (ARCHITECTURE & UNDER-THE-HOOD PROCESS)
+================================================================================
+
+The scanner is split into two cleanly separated components:
+
+    +-------------------+       +--------------------+
+    |    pipeline.py    | ----> |      audit.py      |
+    | (Collection Only) |       | (Analysis & Report)|
+    +-------------------+       +--------------------+
+              |                           |
+              v                           v
+     reports/raw_*.json         reports/report_*.json
+                                reports/latest.json
+
+--------------------------------------------------------------------------------
+Phase 1: Target Ingestion & Compiler Setup (pipeline.py)
+--------------------------------------------------------------------------------
+1. User invokes `python pipeline.py <target>` where `<target>` can be a single
+   `.cpp` file or a directory containing multiple `.cpp` files.
+2. The compiler locator checks `shutil.which` for `clang++` or `g++`, and inspects
+   standard Windows paths (e.g. `C:\Program Files\LLVM\bin\clang++.exe`).
+3. If compilation fails, the target is marked `COMPILE_ERROR` with compiler
+   `stderr` captured, and the scanner proceeds to any remaining targets.
+
+--------------------------------------------------------------------------------
+Phase 2: Port Assignment & Server Launch (pipeline.py)
+--------------------------------------------------------------------------------
+1. In `arg` mode (default), an ephemeral port is reserved on `127.0.0.1` by
+   binding to port `0`, reading the assigned port, and closing the socket.
+2. The server process is launched with the port passed as `argv[1]` (or via the
+   `PORT` environment variable in `env` mode, or to a fixed port in `none` mode).
+3. The pipeline polls `socket.create_connection(("127.0.0.1", port))` every 50ms
+   up to `--startup-timeout` seconds. If the process terminates prematurely, its
+   exit code, stdout, and stderr are captured.
+
+--------------------------------------------------------------------------------
+Phase 3: Route Discovery & Probing (pipeline.py)
+--------------------------------------------------------------------------------
+1. Initial Route Queue:
+   - Root route `/` is always registered.
+   - The C++ source code is stripped of `//` and `/* ... */` comments. A regex
+     extracts path literals starting with `/` or `"GET /..."`, ignoring format
+     specifiers (`%`), spaces, and the `/shutdown` command.
+   - If `--wordlist` is enabled, 14 standard endpoints are appended.
+   - Any `--routes` or `--routes-file` entries are added.
+2. Live Probe & Crawl Loop:
+   - Sequential HTTP GET requests are sent via Python's `http.client`.
+   - Per-request timeout defaults to 5.0 seconds.
+   - Response status code, body, and raw headers are recorded.
+   - If the response contains HTML or a `Location` header, new relative paths are
+     discovered, queued, and probed up to depth 3 (capped by `--max-routes`).
+
+--------------------------------------------------------------------------------
+Phase 4: Teardown & Raw Evidence Persistence (pipeline.py)
+--------------------------------------------------------------------------------
+1. After all routes are probed, `GET /shutdown` is transmitted to the server.
+2. If the server does not exit within 2 seconds, `proc.terminate()` is called,
+   followed by `proc.kill()` as a failsafe in a `finally` block.
+3. Compiled temporary executables are deleted from disk.
+4. The collected raw evidence is written to:
+   `reports/raw_<filename>_<YYYYMMDD_HHMMSS>.json`.
+5. The in-memory evidence dictionary is passed directly to `audit.py`.
+
+--------------------------------------------------------------------------------
+Phase 5: Security Auditing & Rule Evaluation (audit.py)
+--------------------------------------------------------------------------------
+1. Cookie Hygiene:
+   - Every `Set-Cookie` header is parsed for attributes: `HttpOnly`, `Secure`,
+     `SameSite`, `Max-Age`, and `Expires`.
+   - Cookies with `Max-Age <= 0` or expiration dates in the past are recognized as
+     deletion operations and ignored to prevent false positives.
+   - Active cookies missing `HttpOnly` generate a HIGH severity CWE-1004 finding.
+   - Active cookies missing `Secure` generate a HIGH severity CWE-614 finding.
+   - Active cookies missing `SameSite` or set to anything weaker than `Strict`
+     generate a MEDIUM severity finding.
+   - The exact cookie name is attached to each finding.
+2. Header Compliance:
+   - Missing or empty `Content-Security-Policy` generates a MEDIUM severity finding.
+   - Missing `X-Content-Type-Options` or values not equal to `nosniff` generate a
+     LOW severity finding.
+   - Missing `X-Frame-Options` or values not in `{'DENY', 'SAMEORIGIN'}` generate a
+     MEDIUM severity finding.
+3. Status & Verdict Assignment:
+   - Route Status:
+     * `PASS`: Valid HTTP response received (not 404/405/501) and 0 findings.
+     * `VULNERABLE`: 1 or more findings detected.
+     * `NOT_FOUND`: HTTP 404 (hidden by default unless found in source or `--show-404`).
+     * `ERROR`: Connection failure or timeout.
+   - File Verdict:
+     * `SECURE`: 0 vulnerable routes and at least 1 usable response.
+     * `VULNERABLE`: 1 or more vulnerable routes.
+     * `INCONCLUSIVE`: 0 usable responses (e.g. all 404 or errors).
+
+--------------------------------------------------------------------------------
+Phase 6: Reporting & JSON Artifact Generation (audit.py)
+--------------------------------------------------------------------------------
+1. Formats the terminal table truncated to `terminal_width - 1` with `...` to
+   guarantee that lines never overflow or cause awkward terminal wrapping.
+2. Emits a dedicated `FINDINGS DETAIL` section listing every violation with rule,
+   severity, CWE, cookie name, and description.
+3. Outputs individual target summaries and multi-target rollups.
+4. Saves full audit reports to:
+   - `reports/report_<filename>_<YYYYMMDD_HHMMSS>.json`
+   - `reports/latest.json` (overwritten with the newest report)
+5. Exits with code:
+   - `0`: All targets are SECURE.
+   - `1`: Any target is VULNERABLE.
+   - `2`: Any target encountered COMPILE_ERROR, launch error, or INCONCLUSIVE.
+
+
+================================================================================
+4. FILE LAYOUT & RESPONSIBILITIES
+================================================================================
+
+d:\Tharun\Python\New dast\
+│
+├── pipeline.py                 # Evidence Collection Engine (compiler, ports, probe, crawl)
+├── audit.py                    # Analysis & Reporting Engine (rules, tables, JSON generation)
+├── REPORT.txt                  # Comprehensive technical report
+│
+├── test/
+│   ├── orders.cpp              # Realistic mock shop service (5 routes: 4 vulnerable, 1 secure)
+│   ├── vulnerable.cpp          # 60 synthetic vulnerable endpoints (/vuln/01 .. /vuln/60)
+│   └── secure.cpp              # 50 synthetic hardened endpoints (/secure/01 .. /secure/50)
+│
+└── reports/                    # Generated test output directory
+    ├── raw_<target>_<ts>.json  # Raw probe evidence (status codes, headers, body)
+    ├── report_<target>_<ts>.json # Full audit findings, counts, and verdicts
+    └── latest.json             # Symlink/copy of the most recent audit report
+
+
+================================================================================
+5. CLI REFERENCE & OPTIONS
+================================================================================
+
+Syntax:
+  python pipeline.py <target> [<target> ...] [options]
+
+Arguments:
+  <target>                  One or more .cpp files or directories containing .cpp files.
+
+Options:
+  --wordlist                Opt-in to guess 14 standard web routes (/login, /admin, etc.).
+  --show-404                Display HTTP 404 routes in the terminal results table.
+  --no-discover             Disable static and crawl discovery; probe only / and manual routes.
+  --routes /a /b /c         List of extra routes to probe.
+  --routes-file <file>      File containing routes, one per line.
+  --port-mode arg|env|none  Port binding mode (default: arg).
+                              arg  = pass port as argv[1]
+                              env  = set PORT environment variable
+                              none = server uses fixed port (requires --port)
+  --port <N>                Specify fixed port number (required for --port-mode none).
+  --max-routes <N>          Maximum routes to probe per target (default: 200).
+  --timeout <S>             Per-request timeout in seconds (default: 5.0).
+  --startup-timeout <S>     Server readiness timeout in seconds (default: 10.0).
+  --std <standard>          C++ standard flag (default: c++17).
+  --cxxflags "<flags>"      Additional C++ compiler flags.
+  --libs "<libs>"           Additional linker libraries (automatically includes -lws2_32 on Windows).
+
+Standalone Audit Syntax:
+  python audit.py reports/raw_<filename>_<timestamp>.json [--show-404]
+  (Re-evaluates previously collected evidence without compiling or launching servers)
+
+
+================================================================================
+6. VERIFICATION EVIDENCE & EXECUTION RESULTS
+================================================================================
+
+Test Target 1: test/orders.cpp (Default Source + Crawl Discovery)
+Command: python pipeline.py test/orders.cpp
+Result:
+  - Initial Route Discovery: 5 routes (/, /api/orders, /cart, /checkout, /track)
+  - Probed: 5 routes
+  - PASS: 1 (/track - fully hardened)
+  - VULNERABLE: 4
+      * /: Cookie 'shop_sid' missing HttpOnly [CWE-1004] (HIGH)
+      * /api/orders: X-Frame-Options value 'ALLOWALL' invalid (MEDIUM)
+      * /cart: Cookie 'cart_id' missing Secure [CWE-614] (HIGH)
+      * /checkout: Missing Content-Security-Policy (MEDIUM)
+  - NOT_FOUND: 0
+  - Table: Exactly 5 rows displayed, zero wrapping.
+  - Verdict: VULNERABLE
+  - Exit Code: 1
+
+Test Target 2: test/orders.cpp with Opt-in Wordlist
+Command: python pipeline.py test/orders.cpp --wordlist
+Result:
+  - Initial Route Discovery: 18 routes (5 valid + 13 guessed wordlist paths)
+  - Probed: 18 routes
+  - Table: Still displays only the 5 valid routes (404s hidden by default).
+  - Summary: Correctly reports "NOT_FOUND Routes (404): 13".
+  - Exit Code: 1
+
+Test Target 3: test/secure.cpp (Hardened Server Suite)
+Command: python pipeline.py test/secure.cpp
+Result:
+  - Probed Routes: 50
+  - PASS: 50
+  - VULNERABLE: 0
+  - NOT_FOUND: 0
+  - Verdict: SECURE
+  - Exit Code: 0
+
+Test Target 4: Multi-Target Scan
+Command: python pipeline.py test/
+Result:
+  - Discovered and audited all servers in test/ in sequence.
+  - Output individual summaries and a clean OVERALL MULTI-TARGET SUMMARY block.
+  - Exit Code: 1 (due to vulnerable targets present).
+
+Test Target 5: Standalone Audit Re-execution
+Command: python audit.py reports/raw_orders_20261126_094351.json
+Result:
+  - Re-audited raw JSON evidence in 0.04s without compiling or opening sockets.
+  - Generated identical findings and summary.
+  - Exit Code: 1.
+
+
+================================================================================
+7. CONCLUSION & KEY ADVANTAGES
+================================================================================
+
+1. Completely Agnostic: Works on custom, third-party, legacy, and mock C++ code
+   without modifying source files or defining custom test manifests.
+2. Standard Library Only: Zero pip dependencies simplifies deployment in CI/CD,
+   air-gapped environments, and minimal Docker containers.
+3. False-Positive Mitigation: Accurately skips cookie deletion mechanisms and
+   keeps unrelated CWE tags isolated to specific finding reasons.
+4. Robust Process Safety: Safe ephemeral port binding and guaranteed socket/process
+   teardown prevent zombie processes and port contention across test runs.
+================================================================================

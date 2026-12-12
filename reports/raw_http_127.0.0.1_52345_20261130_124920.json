@@ -1,0 +1,432 @@
+{
+  "metadata": {
+    "timestamp_iso": "2026-11-30T07:19:20.455151+00:00",
+    "timestamp_compact": "20261130_124920",
+    "compiler": null,
+    "options": {
+      "mode": "active",
+      "concurrency": 15,
+      "rate_limit": 0.0,
+      "openapi": null,
+      "fuzz_params": false,
+      "no_discover": false,
+      "wordlist": false,
+      "show_404": false,
+      "max_routes": 1000,
+      "timeout": 10.0,
+      "header": [],
+      "cookie": null
+    }
+  },
+  "targets": [
+    {
+      "target_name": "http://127.0.0.1:52345",
+      "source_file": "http://127.0.0.1:52345",
+      "duration": 0.548,
+      "discovered_routes_count": 6,
+      "routes": [
+        {
+          "endpoint": "/",
+          "discovered_via": [
+            "root"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 07:19:20 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "200"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 200,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 07:19:20 GMT"
+                ],
+                [
+                  "Content-Type",
+                  "text/html; charset=utf-8"
+                ],
+                [
+                  "Content-Length",
+                  "200"
+                ],
+                [
+                  "Access-Control-Allow-Origin",
+                  "https://evil-dast-test.invalid"
+                ],
+                [
+                  "Access-Control-Allow-Credentials",
+                  "true"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [],
+            "reflected_xss": []
+          },
+          "params": []
+        },
+        {
+          "endpoint": "/api/echo",
+          "discovered_via": [
+            "crawler"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 07:19:20 GMT"
+            ],
+            [
+              "Content-Type",
+              "application/json"
+            ],
+            [
+              "Content-Length",
+              "12"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 200,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 07:19:20 GMT"
+                ],
+                [
+                  "Content-Type",
+                  "application/json"
+                ],
+                [
+                  "Content-Length",
+                  "12"
+                ],
+                [
+                  "Access-Control-Allow-Origin",
+                  "https://evil-dast-test.invalid"
+                ],
+                [
+                  "Access-Control-Allow-Credentials",
+                  "true"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [],
+            "reflected_xss": [
+              {
+                "param": "q",
+                "payload": "dastxss7f3a<\"'>",
+                "status_code": 200,
+                "content_type": "application/json",
+                "token_reflected": true,
+                "unescaped_chars": [
+                  "<",
+                  "\"",
+                  "'"
+                ],
+                "snippet": "{\"echo\": \"dastxss7f3a<\\\"'>\"}",
+                "error": ""
+              }
+            ]
+          },
+          "params": [
+            "q"
+          ]
+        },
+        {
+          "endpoint": "/redirect",
+          "discovered_via": [
+            "crawler"
+          ],
+          "status_code": 302,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 07:19:20 GMT"
+            ],
+            [
+              "Location",
+              "/home"
+            ],
+            [
+              "Content-Length",
+              "0"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 302,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 07:19:20 GMT"
+                ],
+                [
+                  "Location",
+                  "/home"
+                ],
+                [
+                  "Content-Length",
+                  "0"
+                ],
+                [
+                  "Access-Control-Allow-Origin",
+                  "https://evil-dast-test.invalid"
+                ],
+                [
+                  "Access-Control-Allow-Credentials",
+                  "true"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [
+              {
+                "param": "next",
+                "payload": "https://evil-dast-redirect.invalid/check",
+                "status_code": 302,
+                "location": "https://evil-dast-redirect.invalid/check",
+                "error": ""
+              }
+            ],
+            "reflected_xss": [
+              {
+                "param": "next",
+                "payload": "dastxss7f3a<\"'>",
+                "status_code": 302,
+                "content_type": "",
+                "token_reflected": false,
+                "unescaped_chars": [],
+                "snippet": "",
+                "error": ""
+              }
+            ]
+          },
+          "params": [
+            "next"
+          ]
+        },
+        {
+          "endpoint": "/safe",
+          "discovered_via": [
+            "crawler"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 07:19:20 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "48"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 200,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 07:19:21 GMT"
+                ],
+                [
+                  "Content-Type",
+                  "text/html; charset=utf-8"
+                ],
+                [
+                  "Content-Length",
+                  "48"
+                ],
+                [
+                  "Access-Control-Allow-Origin",
+                  "https://evil-dast-test.invalid"
+                ],
+                [
+                  "Access-Control-Allow-Credentials",
+                  "true"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [],
+            "reflected_xss": [
+              {
+                "param": "q",
+                "payload": "dastxss7f3a<\"'>",
+                "status_code": 200,
+                "content_type": "text/html; charset=utf-8",
+                "token_reflected": true,
+                "unescaped_chars": [
+                  "<"
+                ],
+                "snippet": "<html><body><h1>Safe search: dastxss7f3a&lt;&quot;&#x27;&gt;</h1></body></html>",
+                "error": ""
+              }
+            ]
+          },
+          "params": [
+            "q"
+          ]
+        },
+        {
+          "endpoint": "/search",
+          "discovered_via": [
+            "crawler"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 07:19:20 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "55"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 200,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 07:19:21 GMT"
+                ],
+                [
+                  "Content-Type",
+                  "text/html; charset=utf-8"
+                ],
+                [
+                  "Content-Length",
+                  "55"
+                ],
+                [
+                  "Access-Control-Allow-Origin",
+                  "https://evil-dast-test.invalid"
+                ],
+                [
+                  "Access-Control-Allow-Credentials",
+                  "true"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [],
+            "reflected_xss": [
+              {
+                "param": "q",
+                "payload": "dastxss7f3a<\"'>",
+                "status_code": 200,
+                "content_type": "text/html; charset=utf-8",
+                "token_reflected": true,
+                "unescaped_chars": [
+                  "<",
+                  "\"",
+                  "'"
+                ],
+                "snippet": "<html><body><h1>Search Results for: dastxss7f3a<\"'></h1></body></html>",
+                "error": ""
+              }
+            ]
+          },
+          "params": [
+            "q"
+          ]
+        },
+        {
+          "endpoint": "/home",
+          "discovered_via": [
+            "crawler"
+          ],
+          "status_code": 404,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 07:19:20 GMT"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {},
+          "params": []
+        }
+      ]
+    }
+  ]
+}

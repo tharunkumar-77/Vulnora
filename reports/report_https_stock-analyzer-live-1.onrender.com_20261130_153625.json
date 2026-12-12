@@ -1,0 +1,413 @@
+{
+  "metadata": {
+    "timestamp": "2026-11-30T10:06:31.151055+00:00",
+    "compiler": "unknown",
+    "target_file": "https://stock-analyzer-live-1.onrender.com/",
+    "options": {
+      "mode": "passive",
+      "concurrency": 15,
+      "rate_limit": 0.0,
+      "timeout": 10.0,
+      "routes": [],
+      "routes_file": null,
+      "wordlist": true,
+      "no_discover": false,
+      "fuzz_params": true,
+      "openapi": null,
+      "header": [],
+      "cookie": null,
+      "max_routes": 1000
+    },
+    "duration": 2.314
+  },
+  "summary": {
+    "verdict": "VULNERABLE",
+    "discovered_routes": 15,
+    "probed_routes": 15,
+    "pass": 0,
+    "vulnerable": 1,
+    "not_found": 14,
+    "error": 0,
+    "likely_fp_filtered": 0,
+    "severity_counts": {
+      "HIGH": 0,
+      "MEDIUM": 3,
+      "LOW": 1
+    },
+    "cwe_counts": {
+      "CWE-319": 1
+    }
+  },
+  "routes": [
+    {
+      "endpoint": "/",
+      "discovered_via": [
+        "root"
+      ],
+      "status_code": 200,
+      "status": "VULNERABLE",
+      "highest_severity": "MEDIUM",
+      "cwe_ids": [
+        "CWE-319"
+      ],
+      "findings": [
+        {
+          "rule": "csp_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing Content-Security-Policy header",
+          "confidence": 1.0,
+          "triage_status": "CONFIRMED",
+          "triage_source": "deterministic",
+          "original_severity": "MEDIUM"
+        },
+        {
+          "rule": "xcto_missing",
+          "cwe": null,
+          "severity": "LOW",
+          "detail": "Missing X-Content-Type-Options header",
+          "confidence": 1.0,
+          "triage_status": "CONFIRMED",
+          "triage_source": "deterministic",
+          "original_severity": "LOW"
+        },
+        {
+          "rule": "xfo_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing X-Frame-Options header",
+          "confidence": 1.0,
+          "triage_status": "CONFIRMED",
+          "triage_source": "deterministic",
+          "original_severity": "MEDIUM"
+        },
+        {
+          "rule": "hsts_missing",
+          "cwe": "CWE-319",
+          "severity": "MEDIUM",
+          "detail": "Missing Strict-Transport-Security header on HTTPS endpoint",
+          "confidence": 1.0,
+          "triage_status": "CONFIRMED",
+          "triage_source": "deterministic",
+          "original_severity": "MEDIUM"
+        }
+      ],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 45722,
+      "observed_headers": {
+        "Date": "Mon, 30 Nov 2026 10:06:30 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "keep-alive",
+        "Content-Encoding": "br",
+        "rndr-id": "fe40a731-d4ed-41a2",
+        "Server": "cloudflare",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "gunicorn",
+        "cf-cache-status": "DYNAMIC",
+        "CF-RAY": "a6290a2bdc6d914b-MAA",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "set_cookies": [],
+      "error": ""
+    },
+    {
+      "endpoint": "/login",
+      "discovered_via": [
+        "wordlist"
+      ],
+      "status_code": 404,
+      "status": "NOT_FOUND",
+      "highest_severity": "NONE",
+      "cwe_ids": [],
+      "findings": [],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 207,
+      "observed_headers": {},
+      "set_cookies": [],
+      "error": ""
+    },
+    {
+      "endpoint": "/logout",
+      "discovered_via": [
+        "wordlist"
+      ],
+      "status_code": 404,
+      "status": "NOT_FOUND",
+      "highest_severity": "NONE",
+      "cwe_ids": [],
+      "findings": [],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 207,
+      "observed_headers": {},
+      "set_cookies": [],
+      "error": ""
+    },
+    {
+      "endpoint": "/admin",
+      "discovered_via": [
+        "wordlist"
+      ],
+      "status_code": 404,
+      "status": "NOT_FOUND",
+      "highest_severity": "NONE",
+      "cwe_ids": [],
+      "findings": [],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 207,
+      "observed_headers": {},
+      "set_cookies": [],
+      "error": ""
+    },
+    {
+      "endpoint": "/api",
+      "discovered_via": [
+        "wordlist"
+      ],
+      "status_code": 404,
+      "status": "NOT_FOUND",
+      "highest_severity": "NONE",
+      "cwe_ids": [],
+      "findings": [],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 207,
+      "observed_headers": {},
+      "set_cookies": [],
+      "error": ""
+    },
+    {
+      "endpoint": "/health",
+      "discovered_via": [
+        "wordlist"
+      ],
+      "status_code": 404,
+      "status": "NOT_FOUND",
+      "highest_severity": "NONE",
+      "cwe_ids": [],
+      "findings": [],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 207,
+      "observed_headers": {},
+      "set_cookies": [],
+      "error": ""
+    },
+    {
+      "endpoint": "/status",
+      "discovered_via": [
+        "wordlist"
+      ],
+      "status_code": 404,
+      "status": "NOT_FOUND",
+      "highest_severity": "NONE",
+      "cwe_ids": [],
+      "findings": [],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 207,
+      "observed_headers": {},
+      "set_cookies": [],
+      "error": ""
+    },
+    {
+      "endpoint": "/profile",
+      "discovered_via": [
+        "wordlist"
+      ],
+      "status_code": 404,
+      "status": "NOT_FOUND",
+      "highest_severity": "NONE",
+      "cwe_ids": [],
+      "findings": [],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 207,
+      "observed_headers": {},
+      "set_cookies": [],
+      "error": ""
+    },
+    {
+      "endpoint": "/dashboard",
+      "discovered_via": [
+        "wordlist"
+      ],
+      "status_code": 404,
+      "status": "NOT_FOUND",
+      "highest_severity": "NONE",
+      "cwe_ids": [],
+      "findings": [],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 207,
+      "observed_headers": {},
+      "set_cookies": [],
+      "error": ""
+    },
+    {
+      "endpoint": "/session",
+      "discovered_via": [
+        "wordlist"
+      ],
+      "status_code": 404,
+      "status": "NOT_FOUND",
+      "highest_severity": "NONE",
+      "cwe_ids": [],
+      "findings": [],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 207,
+      "observed_headers": {},
+      "set_cookies": [],
+      "error": ""
+    },
+    {
+      "endpoint": "/checkout",
+      "discovered_via": [
+        "wordlist"
+      ],
+      "status_code": 404,
+      "status": "NOT_FOUND",
+      "highest_severity": "NONE",
+      "cwe_ids": [],
+      "findings": [],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 207,
+      "observed_headers": {},
+      "set_cookies": [],
+      "error": ""
+    },
+    {
+      "endpoint": "/register",
+      "discovered_via": [
+        "wordlist"
+      ],
+      "status_code": 404,
+      "status": "NOT_FOUND",
+      "highest_severity": "NONE",
+      "cwe_ids": [],
+      "findings": [],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 207,
+      "observed_headers": {},
+      "set_cookies": [],
+      "error": ""
+    },
+    {
+      "endpoint": "/account",
+      "discovered_via": [
+        "wordlist"
+      ],
+      "status_code": 404,
+      "status": "NOT_FOUND",
+      "highest_severity": "NONE",
+      "cwe_ids": [],
+      "findings": [],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 207,
+      "observed_headers": {},
+      "set_cookies": [],
+      "error": ""
+    },
+    {
+      "endpoint": "/settings",
+      "discovered_via": [
+        "wordlist"
+      ],
+      "status_code": 404,
+      "status": "NOT_FOUND",
+      "highest_severity": "NONE",
+      "cwe_ids": [],
+      "findings": [],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 207,
+      "observed_headers": {},
+      "set_cookies": [],
+      "error": ""
+    },
+    {
+      "endpoint": "/robots.txt",
+      "discovered_via": [
+        "wordlist"
+      ],
+      "status_code": 404,
+      "status": "NOT_FOUND",
+      "highest_severity": "NONE",
+      "cwe_ids": [],
+      "findings": [],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 207,
+      "observed_headers": {},
+      "set_cookies": [],
+      "error": ""
+    }
+  ],
+  "not_found": [
+    {
+      "endpoint": "/login",
+      "note": "Not found"
+    },
+    {
+      "endpoint": "/logout",
+      "note": "Not found"
+    },
+    {
+      "endpoint": "/admin",
+      "note": "Not found"
+    },
+    {
+      "endpoint": "/api",
+      "note": "Not found"
+    },
+    {
+      "endpoint": "/health",
+      "note": "Not found"
+    },
+    {
+      "endpoint": "/status",
+      "note": "Not found"
+    },
+    {
+      "endpoint": "/profile",
+      "note": "Not found"
+    },
+    {
+      "endpoint": "/dashboard",
+      "note": "Not found"
+    },
+    {
+      "endpoint": "/session",
+      "note": "Not found"
+    },
+    {
+      "endpoint": "/checkout",
+      "note": "Not found"
+    },
+    {
+      "endpoint": "/register",
+      "note": "Not found"
+    },
+    {
+      "endpoint": "/account",
+      "note": "Not found"
+    },
+    {
+      "endpoint": "/settings",
+      "note": "Not found"
+    },
+    {
+      "endpoint": "/robots.txt",
+      "note": "Not found"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,976 @@
+{
+  "metadata": {
+    "timestamp_iso": "2026-11-30T10:06:31.151055+00:00",
+    "timestamp_compact": "20261130_153625",
+    "options": {
+      "mode": "passive",
+      "concurrency": 15,
+      "rate_limit": 0.0,
+      "timeout": 10.0,
+      "routes": [],
+      "routes_file": null,
+      "wordlist": true,
+      "no_discover": false,
+      "fuzz_params": true,
+      "openapi": null,
+      "header": [],
+      "cookie": null,
+      "max_routes": 1000
+    }
+  },
+  "targets": [
+    {
+      "target_name": "https://stock-analyzer-live-1.onrender.com/",
+      "source_file": "https://stock-analyzer-live-1.onrender.com/",
+      "duration": 2.314,
+      "discovered_routes_count": 15,
+      "routes": [
+        {
+          "endpoint": "/",
+          "discovered_via": [
+            "root"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 10:06:30 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Transfer-Encoding",
+              "chunked"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "rndr-id",
+              "fe40a731-d4ed-41a2"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "vary",
+              "Accept-Encoding"
+            ],
+            [
+              "x-render-origin-server",
+              "gunicorn"
+            ],
+            [
+              "cf-cache-status",
+              "DYNAMIC"
+            ],
+            [
+              "CF-RAY",
+              "a6290a2bdc6d914b-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 45722,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        },
+        {
+          "endpoint": "/login",
+          "discovered_via": [
+            "wordlist"
+          ],
+          "status_code": 404,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 10:06:29 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "148"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "rndr-id",
+              "760088aa-6655-4012"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "vary",
+              "Accept-Encoding"
+            ],
+            [
+              "x-render-origin-server",
+              "gunicorn"
+            ],
+            [
+              "cf-cache-status",
+              "DYNAMIC"
+            ],
+            [
+              "CF-RAY",
+              "a6290a2bebc88c14-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 207,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        },
+        {
+          "endpoint": "/logout",
+          "discovered_via": [
+            "wordlist"
+          ],
+          "status_code": 404,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 10:06:30 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "148"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "rndr-id",
+              "17ecd7d9-5048-4199"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "vary",
+              "Accept-Encoding"
+            ],
+            [
+              "x-render-origin-server",
+              "gunicorn"
+            ],
+            [
+              "cf-cache-status",
+              "DYNAMIC"
+            ],
+            [
+              "CF-RAY",
+              "a6290a2bfaa32266-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 207,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        },
+        {
+          "endpoint": "/admin",
+          "discovered_via": [
+            "wordlist"
+          ],
+          "status_code": 404,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 10:06:30 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "148"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "rndr-id",
+              "d3f8e4bd-659a-45a8"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "vary",
+              "Accept-Encoding"
+            ],
+            [
+              "x-render-origin-server",
+              "gunicorn"
+            ],
+            [
+              "cf-cache-status",
+              "DYNAMIC"
+            ],
+            [
+              "CF-RAY",
+              "a6290a2bff50a905-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 207,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        },
+        {
+          "endpoint": "/api",
+          "discovered_via": [
+            "wordlist"
+          ],
+          "status_code": 404,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 10:06:30 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "148"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "rndr-id",
+              "d9433e1d-e0c2-497c"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "vary",
+              "Accept-Encoding"
+            ],
+            [
+              "x-render-origin-server",
+              "gunicorn"
+            ],
+            [
+              "cf-cache-status",
+              "DYNAMIC"
+            ],
+            [
+              "CF-RAY",
+              "a6290a2c1f8f3889-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 207,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        },
+        {
+          "endpoint": "/health",
+          "discovered_via": [
+            "wordlist"
+          ],
+          "status_code": 404,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 10:06:29 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "148"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "rndr-id",
+              "9ee506c7-9c29-42c8"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "vary",
+              "Accept-Encoding"
+            ],
+            [
+              "x-render-origin-server",
+              "gunicorn"
+            ],
+            [
+              "cf-cache-status",
+              "DYNAMIC"
+            ],
+            [
+              "CF-RAY",
+              "a6290a2bfbe4abec-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 207,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        },
+        {
+          "endpoint": "/status",
+          "discovered_via": [
+            "wordlist"
+          ],
+          "status_code": 404,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 10:06:29 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "148"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "rndr-id",
+              "e2504684-ab95-49bd"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "vary",
+              "Accept-Encoding"
+            ],
+            [
+              "x-render-origin-server",
+              "gunicorn"
+            ],
+            [
+              "cf-cache-status",
+              "DYNAMIC"
+            ],
+            [
+              "CF-RAY",
+              "a6290a2bd8b83984-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 207,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        },
+        {
+          "endpoint": "/profile",
+          "discovered_via": [
+            "wordlist"
+          ],
+          "status_code": 404,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 10:06:30 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "148"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "rndr-id",
+              "47aa82af-8f99-468f"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "vary",
+              "Accept-Encoding"
+            ],
+            [
+              "x-render-origin-server",
+              "gunicorn"
+            ],
+            [
+              "cf-cache-status",
+              "DYNAMIC"
+            ],
+            [
+              "CF-RAY",
+              "a6290a2c0a4a8974-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 207,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        },
+        {
+          "endpoint": "/dashboard",
+          "discovered_via": [
+            "wordlist"
+          ],
+          "status_code": 404,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 10:06:30 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "148"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "rndr-id",
+              "e1fc0a7e-c19d-40c6"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "vary",
+              "Accept-Encoding"
+            ],
+            [
+              "x-render-origin-server",
+              "gunicorn"
+            ],
+            [
+              "cf-cache-status",
+              "DYNAMIC"
+            ],
+            [
+              "CF-RAY",
+              "a6290a2c0cb1178b-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 207,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        },
+        {
+          "endpoint": "/session",
+          "discovered_via": [
+            "wordlist"
+          ],
+          "status_code": 404,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 10:06:29 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "148"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "rndr-id",
+              "72bf5915-c5b7-443a"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "vary",
+              "Accept-Encoding"
+            ],
+            [
+              "x-render-origin-server",
+              "gunicorn"
+            ],
+            [
+              "cf-cache-status",
+              "DYNAMIC"
+            ],
+            [
+              "CF-RAY",
+              "a6290a2b8a091e83-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 207,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        },
+        {
+          "endpoint": "/checkout",
+          "discovered_via": [
+            "wordlist"
+          ],
+          "status_code": 404,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 10:06:30 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "148"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "rndr-id",
+              "448b7bfe-ff7e-4282"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "vary",
+              "Accept-Encoding"
+            ],
+            [
+              "x-render-origin-server",
+              "gunicorn"
+            ],
+            [
+              "cf-cache-status",
+              "DYNAMIC"
+            ],
+            [
+              "CF-RAY",
+              "a6290a2bf8c17637-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 207,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        },
+        {
+          "endpoint": "/register",
+          "discovered_via": [
+            "wordlist"
+          ],
+          "status_code": 404,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 10:06:30 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "148"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "rndr-id",
+              "ec7f0dd1-740f-48c2"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "vary",
+              "Accept-Encoding"
+            ],
+            [
+              "x-render-origin-server",
+              "gunicorn"
+            ],
+            [
+              "cf-cache-status",
+              "DYNAMIC"
+            ],
+            [
+              "CF-RAY",
+              "a6290a2c0adb7f6e-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 207,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        },
+        {
+          "endpoint": "/account",
+          "discovered_via": [
+            "wordlist"
+          ],
+          "status_code": 404,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 10:06:30 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "148"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "rndr-id",
+              "ff3ed770-0de4-46b0"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "vary",
+              "Accept-Encoding"
+            ],
+            [
+              "x-render-origin-server",
+              "gunicorn"
+            ],
+            [
+              "cf-cache-status",
+              "DYNAMIC"
+            ],
+            [
+              "CF-RAY",
+              "a6290a2c1f9d35b6-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 207,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        },
+        {
+          "endpoint": "/settings",
+          "discovered_via": [
+            "wordlist"
+          ],
+          "status_code": 404,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 10:06:30 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "148"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "rndr-id",
+              "33fc972e-791e-4910"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "vary",
+              "Accept-Encoding"
+            ],
+            [
+              "x-render-origin-server",
+              "gunicorn"
+            ],
+            [
+              "cf-cache-status",
+              "DYNAMIC"
+            ],
+            [
+              "CF-RAY",
+              "a6290a2c0f787fc2-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 207,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        },
+        {
+          "endpoint": "/robots.txt",
+          "discovered_via": [
+            "wordlist"
+          ],
+          "status_code": 404,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 10:06:30 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "148"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "rndr-id",
+              "7700be7c-8dc3-4e80"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "vary",
+              "Accept-Encoding"
+            ],
+            [
+              "x-render-origin-server",
+              "gunicorn"
+            ],
+            [
+              "cf-cache-status",
+              "DYNAMIC"
+            ],
+            [
+              "CF-RAY",
+              "a6290a2c1c3d7f4a-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 207,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        }
+      ]
+    }
+  ]
+}

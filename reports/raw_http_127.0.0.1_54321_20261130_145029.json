@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "timestamp_iso": "2026-11-30T09:20:29.392825+00:00",
+    "timestamp_compact": "20261130_145029",
+    "options": {
+      "mode": "active",
+      "concurrency": 5,
+      "rate_limit": 0.0,
+      "timeout": 10.0,
+      "routes": [],
+      "routes_file": null,
+      "wordlist": false,
+      "no_discover": false,
+      "fuzz_params": true,
+      "openapi": null,
+      "header": [],
+      "cookie": null,
+      "max_routes": 1000
+    }
+  },
+  "targets": [
+    {
+      "target_name": "http://127.0.0.1:54321",
+      "source_file": "http://127.0.0.1:54321",
+      "duration": 0.015,
+      "discovered_routes_count": 1,
+      "routes": [
+        {
+          "endpoint": "/",
+          "discovered_via": [
+            "root"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 09:20:29 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html"
+            ]
+          ],
+          "content_type": "text/html",
+          "body_length": 39,
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 200,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 09:20:29 GMT"
+                ],
+                [
+                  "Content-Type",
+                  "text/html"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [
+              {
+                "param": "next",
+                "payload": "https://evil-dast-redirect.invalid/check",
+                "status_code": 200,
+                "location": "",
+                "error": ""
+              },
+              {
+                "param": "redirect",
+                "payload": "https://evil-dast-redirect.invalid/check",
+                "status_code": 200,
+                "location": "",
+                "error": ""
+              }
+            ],
+            "reflected_xss": [
+              {
+                "param": "q",
+                "payload": "dastxss7f3a<\"'>",
+                "status_code": 200,
+                "content_type": "text/html",
+                "token_reflected": false,
+                "unescaped_chars": [],
+                "snippet": "",
+                "error": ""
+              },
+              {
+                "param": "search",
+                "payload": "dastxss7f3a<\"'>",
+                "status_code": 200,
+                "content_type": "text/html",
+                "token_reflected": false,
+                "unescaped_chars": [],
+                "snippet": "",
+                "error": ""
+              }
+            ]
+          },
+          "params": []
+        }
+      ]
+    }
+  ]
+}

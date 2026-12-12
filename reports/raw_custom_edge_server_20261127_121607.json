@@ -1,0 +1,498 @@
+{
+  "metadata": {
+    "timestamp_iso": "2026-11-27T06:46:07.841092+00:00",
+    "timestamp_compact": "20261127_121607",
+    "compiler": "C:\\Program Files\\LLVM\\bin\\clang++.EXE",
+    "options": {
+      "port_mode": "arg",
+      "no_discover": false,
+      "wordlist": false,
+      "show_404": false,
+      "max_routes": 1000,
+      "timeout": 5.0,
+      "startup_timeout": 10.0,
+      "std": "c++17",
+      "cxxflags": "",
+      "libs": ""
+    }
+  },
+  "targets": [
+    {
+      "target_name": "custom_edge_server.cpp",
+      "source_file": "D:\\Tharun\\Python\\New dast\\test\\custom_edge_server.cpp",
+      "duration": 8.088,
+      "discovered_routes_count": 15,
+      "routes": [
+        {
+          "endpoint": "/",
+          "discovered_via": [
+            "static",
+            "root"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "224"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/chain1",
+          "discovered_via": [
+            "crawler",
+            "static"
+          ],
+          "status_code": 302,
+          "headers": [
+            [
+              "Content-Length",
+              "21"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Location",
+              "/chain2"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/chain2",
+          "discovered_via": [
+            "crawler",
+            "static"
+          ],
+          "status_code": 302,
+          "headers": [
+            [
+              "Content-Length",
+              "21"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Location",
+              "/chain3"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/chain3",
+          "discovered_via": [
+            "crawler",
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "23"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/cookie_deletion",
+          "discovered_via": [
+            "crawler",
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "16"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "dead_session=expired; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/empty",
+          "discovered_via": [
+            "crawler",
+            "static"
+          ],
+          "status_code": 204,
+          "headers": [
+            [
+              "Content-Length",
+              "0"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'none'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/invalid_headers",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "24"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "sniff"
+            ],
+            [
+              "X-Frame-Options",
+              "OPEN"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/missing_headers",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "28"
+            ],
+            [
+              "Connection",
+              "close"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/multi_cookie",
+          "discovered_via": [
+            "crawler",
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "21"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "active_auth=act_sec_edge; Path=/; HttpOnly; Secure; SameSite=Strict"
+            ],
+            [
+              "Set-Cookie",
+              "old_session=deleted; Path=/; Max-Age=0"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/status_201",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 201,
+          "headers": [
+            [
+              "Content-Length",
+              "16"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'none'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/status_204",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 204,
+          "headers": [
+            [
+              "Content-Length",
+              "0"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'none'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/status_401",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 401,
+          "headers": [
+            [
+              "Content-Length",
+              "24"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/status_403",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 403,
+          "headers": [
+            [
+              "Content-Length",
+              "21"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/status_500",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 500,
+          "headers": [
+            [
+              "Content-Length",
+              "33"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/long_headers",
+          "discovered_via": [
+            "crawler"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "21"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self' https://api1.example.com https://api2.example.com https://cdn.example.com https://auth.example.com https://static.example.com; script-src 'self' 'nonce-edgeCaseVeryLongNonce1234567890abcdef'; object-src 'none'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "long_token=a_very_long_cryptographic_token_string_with_excessive_entropy_padding_1234567890abcdefghijklmnopqrstuvwxyz; Path=/; HttpOnly; Secure; SameSite=Strict"
+            ]
+          ],
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

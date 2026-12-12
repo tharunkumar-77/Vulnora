@@ -1,0 +1,85 @@
+{
+  "target": "OWASP Juice Shop",
+  "description": "Ground truth vulnerabilities and false-positive traps for stock OWASP Juice Shop",
+  "expected_findings": [
+    {
+      "endpoint": "/redirect",
+      "rule": "open_redirect",
+      "cwe": "CWE-601",
+      "rule_or_cwe": "open_redirect",
+      "description": "Unvalidated redirect on /redirect endpoint via parameter 'to'"
+    },
+    {
+      "endpoint": "/",
+      "rule": "csp_missing",
+      "cwe": null,
+      "rule_or_cwe": "csp_missing",
+      "description": "Missing Content-Security-Policy header on root landing page"
+    },
+    {
+      "endpoint": "/api/Products",
+      "rule": "cors_arbitrary_origin_credentials",
+      "cwe": "CWE-942",
+      "rule_or_cwe": "CWE-942",
+      "description": "CORS misconfiguration reflecting origin with credentials enabled on REST API"
+    },
+    {
+      "endpoint": "/api/Feedbacks",
+      "rule": "cors_arbitrary_origin_credentials",
+      "cwe": "CWE-942",
+      "rule_or_cwe": "CWE-942",
+      "description": "CORS misconfiguration reflecting origin with credentials enabled on REST API"
+    },
+    {
+      "endpoint": "/api/Users",
+      "rule": "cors_arbitrary_origin_credentials",
+      "cwe": "CWE-942",
+      "rule_or_cwe": "CWE-942",
+      "description": "CORS misconfiguration reflecting origin with credentials enabled on REST API"
+    },
+    {
+      "endpoint": "/api/SecurityQuestions",
+      "rule": "cors_arbitrary_origin_credentials",
+      "cwe": "CWE-942",
+      "rule_or_cwe": "CWE-942",
+      "description": "CORS misconfiguration reflecting origin with credentials enabled on REST API"
+    },
+    {
+      "endpoint": "/rest/products/search",
+      "rule": "cors_arbitrary_origin_credentials",
+      "cwe": "CWE-942",
+      "rule_or_cwe": "CWE-942",
+      "description": "CORS misconfiguration reflecting origin with credentials enabled on search API"
+    },
+    {
+      "endpoint": "/rest/user/whoami",
+      "rule": "cors_arbitrary_origin_credentials",
+      "cwe": "CWE-942",
+      "rule_or_cwe": "CWE-942",
+      "description": "CORS misconfiguration reflecting origin with credentials enabled on user API"
+    }
+  ],
+  "expected_negatives": [
+    {
+      "endpoint": "/rest/products/search",
+      "rule": "reflected_xss",
+      "cwe": "CWE-79",
+      "rule_or_cwe": "reflected_xss",
+      "description": "Returns application/json; raw input in JSON string must not trigger XSS"
+    },
+    {
+      "endpoint": "/rest/user/whoami",
+      "rule": "open_redirect",
+      "cwe": "CWE-601",
+      "rule_or_cwe": "open_redirect",
+      "description": "REST user API endpoint does not perform redirection"
+    },
+    {
+      "endpoint": "/api/Products",
+      "rule": "reflected_xss",
+      "cwe": "CWE-79",
+      "rule_or_cwe": "reflected_xss",
+      "description": "Products JSON API must not trigger HTML XSS alerts"
+    }
+  ]
+}

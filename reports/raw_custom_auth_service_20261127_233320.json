@@ -1,0 +1,417 @@
+{
+  "metadata": {
+    "timestamp_iso": "2026-11-27T18:03:20.175668+00:00",
+    "timestamp_compact": "20261127_233320",
+    "compiler": "C:\\Program Files\\LLVM\\bin\\clang++.EXE",
+    "options": {
+      "port_mode": "arg",
+      "no_discover": false,
+      "wordlist": false,
+      "show_404": false,
+      "max_routes": 1000,
+      "timeout": 5.0,
+      "startup_timeout": 10.0,
+      "std": "c++17",
+      "cxxflags": "",
+      "libs": ""
+    }
+  },
+  "targets": [
+    {
+      "target_name": "custom_auth_service.cpp",
+      "source_file": "D:\\Tharun\\Python\\New dast\\test\\custom_auth_service.cpp",
+      "duration": 8.781,
+      "discovered_routes_count": 12,
+      "routes": [
+        {
+          "endpoint": "/",
+          "discovered_via": [
+            "static",
+            "root"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "119"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/api/v1/jwks",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "59"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'none'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/api/v1/userinfo",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "64"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/dashboard",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "47"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/health",
+          "discovered_via": [
+            "crawler",
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "36"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'none'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/login",
+          "discovered_via": [
+            "crawler",
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "51"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "auth_sess=tok_auth_8821; Path=/; Secure; SameSite=Strict"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/logout",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "23"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "auth_sess=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/mfa/setup",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "69"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/mfa/verify",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "21"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "mfa_guard=mfa_pass_1120; Path=/; HttpOnly; Secure; SameSite=Strict"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/oauth/callback",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 302,
+          "headers": [
+            [
+              "Content-Length",
+              "0"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Location",
+              "/"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "oauth_token=oa_sec_9912; Path=/; HttpOnly; Secure; SameSite=Strict"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/register",
+          "discovered_via": [
+            "crawler",
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "26"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "temp_reg=reg_draft_5501; Path=/; HttpOnly; SameSite=Strict"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/token/refresh",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "42"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "refresh_tok=rf_val_4412; Path=/token; HttpOnly; Secure; SameSite=Strict"
+            ],
+            [
+              "Set-Cookie",
+              "csrf_token=csrf_guard_881; Path=/; HttpOnly; Secure; SameSite=Strict"
+            ]
+          ],
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

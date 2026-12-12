@@ -1,0 +1,752 @@
+{
+  "metadata": {
+    "timestamp_iso": "2026-11-30T08:49:12.707060+00:00",
+    "timestamp_compact": "20261130_141912",
+    "compiler": null,
+    "options": {
+      "mode": "active",
+      "concurrency": 15,
+      "rate_limit": 0.0,
+      "openapi": null,
+      "fuzz_params": false,
+      "no_discover": false,
+      "wordlist": false,
+      "show_404": false,
+      "max_routes": 1000,
+      "timeout": 10.0,
+      "header": [
+        "Authorization: Bearer mock_juice_jwt_token_xyz123"
+      ],
+      "cookie": "token=mock_juice_jwt_token_xyz123"
+    }
+  },
+  "targets": [
+    {
+      "target_name": "http://localhost:3000",
+      "source_file": "http://localhost:3000",
+      "duration": 1.598,
+      "discovered_routes_count": 11,
+      "routes": [
+        {
+          "endpoint": "/",
+          "discovered_via": [
+            "user",
+            "root"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 08:49:17 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Content-Length",
+              "147"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 147,
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 200,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 08:49:18 GMT"
+                ],
+                [
+                  "Content-Type",
+                  "text/html; charset=utf-8"
+                ],
+                [
+                  "Content-Length",
+                  "147"
+                ],
+                [
+                  "Access-Control-Allow-Origin",
+                  "https://evil-dast-test.invalid"
+                ],
+                [
+                  "Access-Control-Allow-Credentials",
+                  "true"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [],
+            "reflected_xss": []
+          },
+          "params": []
+        },
+        {
+          "endpoint": "/robots.txt",
+          "discovered_via": [
+            "user"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 08:49:17 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/plain"
+            ],
+            [
+              "Content-Length",
+              "12"
+            ]
+          ],
+          "content_type": "text/plain",
+          "body_length": 12,
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 200,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 08:49:18 GMT"
+                ],
+                [
+                  "Content-Type",
+                  "text/plain"
+                ],
+                [
+                  "Content-Length",
+                  "12"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [],
+            "reflected_xss": []
+          },
+          "params": []
+        },
+        {
+          "endpoint": "/ftp",
+          "discovered_via": [
+            "user"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 08:49:17 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/plain"
+            ],
+            [
+              "Content-Length",
+              "12"
+            ]
+          ],
+          "content_type": "text/plain",
+          "body_length": 12,
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 200,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 08:49:18 GMT"
+                ],
+                [
+                  "Content-Type",
+                  "text/plain"
+                ],
+                [
+                  "Content-Length",
+                  "12"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [],
+            "reflected_xss": []
+          },
+          "params": []
+        },
+        {
+          "endpoint": "/redirect",
+          "discovered_via": [
+            "user"
+          ],
+          "status_code": 302,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 08:49:17 GMT"
+            ],
+            [
+              "Location",
+              "https://github.com/juice-shop/juice-shop"
+            ],
+            [
+              "Content-Length",
+              "0"
+            ]
+          ],
+          "content_type": "",
+          "body_length": 0,
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 302,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 08:49:18 GMT"
+                ],
+                [
+                  "Location",
+                  "https://github.com/juice-shop/juice-shop"
+                ],
+                [
+                  "Content-Length",
+                  "0"
+                ],
+                [
+                  "Access-Control-Allow-Origin",
+                  "https://evil-dast-test.invalid"
+                ],
+                [
+                  "Access-Control-Allow-Credentials",
+                  "true"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [
+              {
+                "param": "to",
+                "payload": "https://evil-dast-redirect.invalid/check",
+                "status_code": 302,
+                "location": "https://evil-dast-redirect.invalid/check",
+                "error": ""
+              }
+            ],
+            "reflected_xss": [
+              {
+                "param": "to",
+                "payload": "dastxss7f3a<\"'>",
+                "status_code": 302,
+                "content_type": "",
+                "token_reflected": false,
+                "unescaped_chars": [],
+                "snippet": "",
+                "error": ""
+              }
+            ]
+          },
+          "params": [
+            "to"
+          ]
+        },
+        {
+          "endpoint": "/rest/products/search",
+          "discovered_via": [
+            "user"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 08:49:17 GMT"
+            ],
+            [
+              "Content-Type",
+              "application/json"
+            ],
+            [
+              "Content-Length",
+              "46"
+            ]
+          ],
+          "content_type": "application/json",
+          "body_length": 46,
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 200,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 08:49:19 GMT"
+                ],
+                [
+                  "Content-Type",
+                  "application/json"
+                ],
+                [
+                  "Content-Length",
+                  "46"
+                ],
+                [
+                  "Access-Control-Allow-Origin",
+                  "https://evil-dast-test.invalid"
+                ],
+                [
+                  "Access-Control-Allow-Credentials",
+                  "true"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [],
+            "reflected_xss": [
+              {
+                "param": "q",
+                "payload": "dastxss7f3a<\"'>",
+                "status_code": 200,
+                "content_type": "application/json",
+                "token_reflected": true,
+                "unescaped_chars": [
+                  "<",
+                  "\"",
+                  "'"
+                ],
+                "snippet": "atus\": \"success\", \"data\": [], \"query\": \"dastxss7f3a<\\\"'>\"}",
+                "error": ""
+              }
+            ]
+          },
+          "params": [
+            "q"
+          ]
+        },
+        {
+          "endpoint": "/rest/user/whoami",
+          "discovered_via": [
+            "user"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 08:49:18 GMT"
+            ],
+            [
+              "Content-Type",
+              "application/json"
+            ],
+            [
+              "Content-Length",
+              "46"
+            ]
+          ],
+          "content_type": "application/json",
+          "body_length": 46,
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 200,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 08:49:19 GMT"
+                ],
+                [
+                  "Content-Type",
+                  "application/json"
+                ],
+                [
+                  "Content-Length",
+                  "46"
+                ],
+                [
+                  "Access-Control-Allow-Origin",
+                  "https://evil-dast-test.invalid"
+                ],
+                [
+                  "Access-Control-Allow-Credentials",
+                  "true"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [],
+            "reflected_xss": []
+          },
+          "params": []
+        },
+        {
+          "endpoint": "/api/Products",
+          "discovered_via": [
+            "user"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 08:49:17 GMT"
+            ],
+            [
+              "Content-Type",
+              "application/json"
+            ],
+            [
+              "Content-Length",
+              "46"
+            ]
+          ],
+          "content_type": "application/json",
+          "body_length": 46,
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 200,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 08:49:19 GMT"
+                ],
+                [
+                  "Content-Type",
+                  "application/json"
+                ],
+                [
+                  "Content-Length",
+                  "46"
+                ],
+                [
+                  "Access-Control-Allow-Origin",
+                  "https://evil-dast-test.invalid"
+                ],
+                [
+                  "Access-Control-Allow-Credentials",
+                  "true"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [],
+            "reflected_xss": []
+          },
+          "params": []
+        },
+        {
+          "endpoint": "/api/Feedbacks",
+          "discovered_via": [
+            "user"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 08:49:18 GMT"
+            ],
+            [
+              "Content-Type",
+              "application/json"
+            ],
+            [
+              "Content-Length",
+              "46"
+            ]
+          ],
+          "content_type": "application/json",
+          "body_length": 46,
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 200,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 08:49:19 GMT"
+                ],
+                [
+                  "Content-Type",
+                  "application/json"
+                ],
+                [
+                  "Content-Length",
+                  "46"
+                ],
+                [
+                  "Access-Control-Allow-Origin",
+                  "https://evil-dast-test.invalid"
+                ],
+                [
+                  "Access-Control-Allow-Credentials",
+                  "true"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [],
+            "reflected_xss": []
+          },
+          "params": []
+        },
+        {
+          "endpoint": "/api/Users",
+          "discovered_via": [
+            "user"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 08:49:18 GMT"
+            ],
+            [
+              "Content-Type",
+              "application/json"
+            ],
+            [
+              "Content-Length",
+              "46"
+            ]
+          ],
+          "content_type": "application/json",
+          "body_length": 46,
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 200,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 08:49:19 GMT"
+                ],
+                [
+                  "Content-Type",
+                  "application/json"
+                ],
+                [
+                  "Content-Length",
+                  "46"
+                ],
+                [
+                  "Access-Control-Allow-Origin",
+                  "https://evil-dast-test.invalid"
+                ],
+                [
+                  "Access-Control-Allow-Credentials",
+                  "true"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [],
+            "reflected_xss": []
+          },
+          "params": []
+        },
+        {
+          "endpoint": "/api/SecurityQuestions",
+          "discovered_via": [
+            "user"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 08:49:18 GMT"
+            ],
+            [
+              "Content-Type",
+              "application/json"
+            ],
+            [
+              "Content-Length",
+              "46"
+            ]
+          ],
+          "content_type": "application/json",
+          "body_length": 46,
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 200,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 08:49:19 GMT"
+                ],
+                [
+                  "Content-Type",
+                  "application/json"
+                ],
+                [
+                  "Content-Length",
+                  "46"
+                ],
+                [
+                  "Access-Control-Allow-Origin",
+                  "https://evil-dast-test.invalid"
+                ],
+                [
+                  "Access-Control-Allow-Credentials",
+                  "true"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [],
+            "reflected_xss": []
+          },
+          "params": []
+        },
+        {
+          "endpoint": "/metrics",
+          "discovered_via": [
+            "user"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Server",
+              "BaseHTTP/0.6 Python/3.13.1"
+            ],
+            [
+              "Date",
+              "Mon, 30 Nov 2026 08:49:18 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/plain"
+            ],
+            [
+              "Content-Length",
+              "12"
+            ]
+          ],
+          "content_type": "text/plain",
+          "body_length": 12,
+          "error": "",
+          "scheme": "http",
+          "active_probes": {
+            "cors": {
+              "status_code": 200,
+              "headers": [
+                [
+                  "Server",
+                  "BaseHTTP/0.6 Python/3.13.1"
+                ],
+                [
+                  "Date",
+                  "Mon, 30 Nov 2026 08:49:19 GMT"
+                ],
+                [
+                  "Content-Type",
+                  "text/plain"
+                ],
+                [
+                  "Content-Length",
+                  "12"
+                ]
+              ],
+              "error": ""
+            },
+            "open_redirect": [],
+            "reflected_xss": []
+          },
+          "params": []
+        }
+      ]
+    }
+  ]
+}

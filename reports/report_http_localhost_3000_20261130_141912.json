@@ -1,0 +1,593 @@
+{
+  "metadata": {
+    "timestamp": "2026-11-30T08:49:12.707060+00:00",
+    "compiler": null,
+    "target_file": "http://localhost:3000",
+    "options": {
+      "port_mode": "arg",
+      "mode": "active",
+      "concurrency": 15,
+      "rate_limit": 0.0,
+      "openapi": null,
+      "fuzz_params": false,
+      "no_discover": false,
+      "wordlist": false,
+      "show_404": false,
+      "max_routes": 1000,
+      "timeout": 10.0,
+      "startup_timeout": 10.0,
+      "std": "c++17",
+      "cxxflags": "",
+      "libs": "",
+      "urls": [
+        "http://localhost:3000"
+      ],
+      "header": [
+        "Authorization: Bearer mock_juice_jwt_token_xyz123"
+      ],
+      "cookie": "token=mock_juice_jwt_token_xyz123"
+    },
+    "duration": 1.598
+  },
+  "summary": {
+    "verdict": "VULNERABLE",
+    "discovered_routes": 11,
+    "probed_routes": 11,
+    "pass": 0,
+    "vulnerable": 11,
+    "not_found": 0,
+    "error": 0,
+    "severity_counts": {
+      "HIGH": 8,
+      "MEDIUM": 23,
+      "LOW": 11
+    },
+    "cwe_counts": {
+      "CWE-942": 8,
+      "CWE-601": 1
+    }
+  },
+  "routes": [
+    {
+      "endpoint": "/",
+      "discovered_via": [
+        "user",
+        "root"
+      ],
+      "status_code": 200,
+      "status": "VULNERABLE",
+      "highest_severity": "HIGH",
+      "cwe_ids": [
+        "CWE-942"
+      ],
+      "findings": [
+        {
+          "rule": "csp_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing Content-Security-Policy header"
+        },
+        {
+          "rule": "xcto_missing",
+          "cwe": null,
+          "severity": "LOW",
+          "detail": "Missing X-Content-Type-Options header"
+        },
+        {
+          "rule": "xfo_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing X-Frame-Options header"
+        },
+        {
+          "rule": "cors_arbitrary_origin_credentials",
+          "cwe": "CWE-942",
+          "severity": "HIGH",
+          "detail": "CORS reflects arbitrary origin 'https://evil-dast-test.invalid' with Access-Control-Allow-Credentials: true"
+        }
+      ],
+      "params": [],
+      "content_type": "text/html; charset=utf-8",
+      "body_length": 147,
+      "observed_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.1",
+        "Date": "Mon, 30 Nov 2026 08:49:17 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "147"
+      },
+      "set_cookies": [],
+      "error": "",
+      "display_s_no": 1
+    },
+    {
+      "endpoint": "/robots.txt",
+      "discovered_via": [
+        "user"
+      ],
+      "status_code": 200,
+      "status": "VULNERABLE",
+      "highest_severity": "MEDIUM",
+      "cwe_ids": [],
+      "findings": [
+        {
+          "rule": "csp_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing Content-Security-Policy header"
+        },
+        {
+          "rule": "xcto_missing",
+          "cwe": null,
+          "severity": "LOW",
+          "detail": "Missing X-Content-Type-Options header"
+        },
+        {
+          "rule": "xfo_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing X-Frame-Options header"
+        }
+      ],
+      "params": [],
+      "content_type": "text/plain",
+      "body_length": 12,
+      "observed_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.1",
+        "Date": "Mon, 30 Nov 2026 08:49:17 GMT",
+        "Content-Type": "text/plain",
+        "Content-Length": "12"
+      },
+      "set_cookies": [],
+      "error": "",
+      "display_s_no": 2
+    },
+    {
+      "endpoint": "/ftp",
+      "discovered_via": [
+        "user"
+      ],
+      "status_code": 200,
+      "status": "VULNERABLE",
+      "highest_severity": "MEDIUM",
+      "cwe_ids": [],
+      "findings": [
+        {
+          "rule": "csp_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing Content-Security-Policy header"
+        },
+        {
+          "rule": "xcto_missing",
+          "cwe": null,
+          "severity": "LOW",
+          "detail": "Missing X-Content-Type-Options header"
+        },
+        {
+          "rule": "xfo_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing X-Frame-Options header"
+        }
+      ],
+      "params": [],
+      "content_type": "text/plain",
+      "body_length": 12,
+      "observed_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.1",
+        "Date": "Mon, 30 Nov 2026 08:49:17 GMT",
+        "Content-Type": "text/plain",
+        "Content-Length": "12"
+      },
+      "set_cookies": [],
+      "error": "",
+      "display_s_no": 3
+    },
+    {
+      "endpoint": "/redirect",
+      "discovered_via": [
+        "user"
+      ],
+      "status_code": 302,
+      "status": "VULNERABLE",
+      "highest_severity": "HIGH",
+      "cwe_ids": [
+        "CWE-942",
+        "CWE-601"
+      ],
+      "findings": [
+        {
+          "rule": "csp_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing Content-Security-Policy header"
+        },
+        {
+          "rule": "xcto_missing",
+          "cwe": null,
+          "severity": "LOW",
+          "detail": "Missing X-Content-Type-Options header"
+        },
+        {
+          "rule": "xfo_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing X-Frame-Options header"
+        },
+        {
+          "rule": "cors_arbitrary_origin_credentials",
+          "cwe": "CWE-942",
+          "severity": "HIGH",
+          "detail": "CORS reflects arbitrary origin 'https://evil-dast-test.invalid' with Access-Control-Allow-Credentials: true"
+        },
+        {
+          "rule": "open_redirect",
+          "cwe": "CWE-601",
+          "severity": "MEDIUM",
+          "param": "to",
+          "detail": "Open redirect via parameter 'to' to 'https://evil-dast-redirect.invalid/check' (HTTP 302)"
+        }
+      ],
+      "params": [
+        "to"
+      ],
+      "content_type": "",
+      "body_length": 0,
+      "observed_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.1",
+        "Date": "Mon, 30 Nov 2026 08:49:17 GMT",
+        "Location": "https://github.com/juice-shop/juice-shop",
+        "Content-Length": "0"
+      },
+      "set_cookies": [],
+      "error": "",
+      "display_s_no": 4
+    },
+    {
+      "endpoint": "/rest/products/search",
+      "discovered_via": [
+        "user"
+      ],
+      "status_code": 200,
+      "status": "VULNERABLE",
+      "highest_severity": "HIGH",
+      "cwe_ids": [
+        "CWE-942"
+      ],
+      "findings": [
+        {
+          "rule": "csp_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing Content-Security-Policy header"
+        },
+        {
+          "rule": "xcto_missing",
+          "cwe": null,
+          "severity": "LOW",
+          "detail": "Missing X-Content-Type-Options header"
+        },
+        {
+          "rule": "xfo_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing X-Frame-Options header"
+        },
+        {
+          "rule": "cors_arbitrary_origin_credentials",
+          "cwe": "CWE-942",
+          "severity": "HIGH",
+          "detail": "CORS reflects arbitrary origin 'https://evil-dast-test.invalid' with Access-Control-Allow-Credentials: true"
+        }
+      ],
+      "params": [
+        "q"
+      ],
+      "content_type": "application/json",
+      "body_length": 46,
+      "observed_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.1",
+        "Date": "Mon, 30 Nov 2026 08:49:17 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "46"
+      },
+      "set_cookies": [],
+      "error": "",
+      "display_s_no": 5
+    },
+    {
+      "endpoint": "/rest/user/whoami",
+      "discovered_via": [
+        "user"
+      ],
+      "status_code": 200,
+      "status": "VULNERABLE",
+      "highest_severity": "HIGH",
+      "cwe_ids": [
+        "CWE-942"
+      ],
+      "findings": [
+        {
+          "rule": "csp_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing Content-Security-Policy header"
+        },
+        {
+          "rule": "xcto_missing",
+          "cwe": null,
+          "severity": "LOW",
+          "detail": "Missing X-Content-Type-Options header"
+        },
+        {
+          "rule": "xfo_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing X-Frame-Options header"
+        },
+        {
+          "rule": "cors_arbitrary_origin_credentials",
+          "cwe": "CWE-942",
+          "severity": "HIGH",
+          "detail": "CORS reflects arbitrary origin 'https://evil-dast-test.invalid' with Access-Control-Allow-Credentials: true"
+        }
+      ],
+      "params": [],
+      "content_type": "application/json",
+      "body_length": 46,
+      "observed_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.1",
+        "Date": "Mon, 30 Nov 2026 08:49:18 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "46"
+      },
+      "set_cookies": [],
+      "error": "",
+      "display_s_no": 6
+    },
+    {
+      "endpoint": "/api/Products",
+      "discovered_via": [
+        "user"
+      ],
+      "status_code": 200,
+      "status": "VULNERABLE",
+      "highest_severity": "HIGH",
+      "cwe_ids": [
+        "CWE-942"
+      ],
+      "findings": [
+        {
+          "rule": "csp_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing Content-Security-Policy header"
+        },
+        {
+          "rule": "xcto_missing",
+          "cwe": null,
+          "severity": "LOW",
+          "detail": "Missing X-Content-Type-Options header"
+        },
+        {
+          "rule": "xfo_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing X-Frame-Options header"
+        },
+        {
+          "rule": "cors_arbitrary_origin_credentials",
+          "cwe": "CWE-942",
+          "severity": "HIGH",
+          "detail": "CORS reflects arbitrary origin 'https://evil-dast-test.invalid' with Access-Control-Allow-Credentials: true"
+        }
+      ],
+      "params": [],
+      "content_type": "application/json",
+      "body_length": 46,
+      "observed_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.1",
+        "Date": "Mon, 30 Nov 2026 08:49:17 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "46"
+      },
+      "set_cookies": [],
+      "error": "",
+      "display_s_no": 7
+    },
+    {
+      "endpoint": "/api/Feedbacks",
+      "discovered_via": [
+        "user"
+      ],
+      "status_code": 200,
+      "status": "VULNERABLE",
+      "highest_severity": "HIGH",
+      "cwe_ids": [
+        "CWE-942"
+      ],
+      "findings": [
+        {
+          "rule": "csp_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing Content-Security-Policy header"
+        },
+        {
+          "rule": "xcto_missing",
+          "cwe": null,
+          "severity": "LOW",
+          "detail": "Missing X-Content-Type-Options header"
+        },
+        {
+          "rule": "xfo_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing X-Frame-Options header"
+        },
+        {
+          "rule": "cors_arbitrary_origin_credentials",
+          "cwe": "CWE-942",
+          "severity": "HIGH",
+          "detail": "CORS reflects arbitrary origin 'https://evil-dast-test.invalid' with Access-Control-Allow-Credentials: true"
+        }
+      ],
+      "params": [],
+      "content_type": "application/json",
+      "body_length": 46,
+      "observed_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.1",
+        "Date": "Mon, 30 Nov 2026 08:49:18 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "46"
+      },
+      "set_cookies": [],
+      "error": "",
+      "display_s_no": 8
+    },
+    {
+      "endpoint": "/api/Users",
+      "discovered_via": [
+        "user"
+      ],
+      "status_code": 200,
+      "status": "VULNERABLE",
+      "highest_severity": "HIGH",
+      "cwe_ids": [
+        "CWE-942"
+      ],
+      "findings": [
+        {
+          "rule": "csp_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing Content-Security-Policy header"
+        },
+        {
+          "rule": "xcto_missing",
+          "cwe": null,
+          "severity": "LOW",
+          "detail": "Missing X-Content-Type-Options header"
+        },
+        {
+          "rule": "xfo_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing X-Frame-Options header"
+        },
+        {
+          "rule": "cors_arbitrary_origin_credentials",
+          "cwe": "CWE-942",
+          "severity": "HIGH",
+          "detail": "CORS reflects arbitrary origin 'https://evil-dast-test.invalid' with Access-Control-Allow-Credentials: true"
+        }
+      ],
+      "params": [],
+      "content_type": "application/json",
+      "body_length": 46,
+      "observed_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.1",
+        "Date": "Mon, 30 Nov 2026 08:49:18 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "46"
+      },
+      "set_cookies": [],
+      "error": "",
+      "display_s_no": 9
+    },
+    {
+      "endpoint": "/api/SecurityQuestions",
+      "discovered_via": [
+        "user"
+      ],
+      "status_code": 200,
+      "status": "VULNERABLE",
+      "highest_severity": "HIGH",
+      "cwe_ids": [
+        "CWE-942"
+      ],
+      "findings": [
+        {
+          "rule": "csp_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing Content-Security-Policy header"
+        },
+        {
+          "rule": "xcto_missing",
+          "cwe": null,
+          "severity": "LOW",
+          "detail": "Missing X-Content-Type-Options header"
+        },
+        {
+          "rule": "xfo_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing X-Frame-Options header"
+        },
+        {
+          "rule": "cors_arbitrary_origin_credentials",
+          "cwe": "CWE-942",
+          "severity": "HIGH",
+          "detail": "CORS reflects arbitrary origin 'https://evil-dast-test.invalid' with Access-Control-Allow-Credentials: true"
+        }
+      ],
+      "params": [],
+      "content_type": "application/json",
+      "body_length": 46,
+      "observed_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.1",
+        "Date": "Mon, 30 Nov 2026 08:49:18 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "46"
+      },
+      "set_cookies": [],
+      "error": "",
+      "display_s_no": 10
+    },
+    {
+      "endpoint": "/metrics",
+      "discovered_via": [
+        "user"
+      ],
+      "status_code": 200,
+      "status": "VULNERABLE",
+      "highest_severity": "MEDIUM",
+      "cwe_ids": [],
+      "findings": [
+        {
+          "rule": "csp_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing Content-Security-Policy header"
+        },
+        {
+          "rule": "xcto_missing",
+          "cwe": null,
+          "severity": "LOW",
+          "detail": "Missing X-Content-Type-Options header"
+        },
+        {
+          "rule": "xfo_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing X-Frame-Options header"
+        }
+      ],
+      "params": [],
+      "content_type": "text/plain",
+      "body_length": 12,
+      "observed_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.1",
+        "Date": "Mon, 30 Nov 2026 08:49:18 GMT",
+        "Content-Type": "text/plain",
+        "Content-Length": "12"
+      },
+      "set_cookies": [],
+      "error": "",
+      "display_s_no": 11
+    }
+  ],
+  "not_found": [],
+  "errors": []
+}

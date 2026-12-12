@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "timestamp_iso": "2026-11-30T06:22:24.039807+00:00",
+    "timestamp_compact": "20261130_115224",
+    "compiler": null,
+    "options": {
+      "mode": "passive",
+      "no_discover": true,
+      "wordlist": false,
+      "show_404": false,
+      "max_routes": 1000,
+      "timeout": 5.0,
+      "header": [],
+      "cookie": null
+    }
+  },
+  "targets": [
+    {
+      "target_name": "https://example.com",
+      "source_file": "https://example.com",
+      "duration": 9.643,
+      "discovered_routes_count": 1,
+      "routes": [
+        {
+          "endpoint": "/",
+          "discovered_via": [
+            "root"
+          ],
+          "status_code": 0,
+          "headers": [],
+          "error": "The read operation timed out",
+          "scheme": "https",
+          "active_probes": {}
+        }
+      ]
+    }
+  ]
+}

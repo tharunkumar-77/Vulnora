@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAST Security Scanner & ML Triage Dashboard</title>
+  <style>
+    :root {
+      --bg-base: #0a0e17;
+      --bg-surface: #111827;
+      --bg-surface-elevated: #1f2937;
+      --border-color: #374151;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --accent-cyan: #38bdf8;
+      --accent-blue: #2563eb;
+      --danger-red: #ef4444;
+      --warning-amber: #f59e0b;
+      --success-green: #10b981;
+      --purple-badge: #8b5cf6;
+      --info-gray: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, monospace;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(90deg, #111827, #1e293b);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .brand .tag {
+      font-size: 0.75rem;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-cyan);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    main {
+      padding: 1.5rem 2rem;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 1.5rem;
+      flex: 1;
+    }
+
+    @media (max-width: 1024px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-main);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.6rem 0.75rem;
+      color: var(--text-main);
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .checkbox-group input {
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      margin-bottom: 0;
+      cursor: pointer;
+      color: var(--text-main);
+      font-size: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s, opacity 0.15s;
+      width: 100%;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border-color);
+    }
+
+    .collapsible-header {
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-vulnerable { background: rgba(239, 68, 68, 0.2); color: var(--danger-red); border: 1px solid var(--danger-red); }
+    .badge-secure { background: rgba(16, 185, 129, 0.2); color: var(--success-green); border: 1px solid var(--success-green); }
+    .badge-mixed { background: rgba(245, 158, 11, 0.2); color: var(--warning-amber); border: 1px solid var(--warning-amber); }
+    .badge-running { background: rgba(56, 189, 248, 0.2); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
+    .badge-queued { background: rgba(107, 114, 128, 0.2); color: var(--text-muted); border: 1px solid var(--border-color); }
+    .badge-failed { background: rgba(239, 68, 68, 0.2); color: var(--danger-red); border: 1px solid var(--danger-red); }
+
+    .badge-high { color: var(--danger-red); font-weight: 700; }
+    .badge-medium { color: var(--warning-amber); font-weight: 700; }
+    .badge-low { color: var(--accent-cyan); font-weight: 700; }
+    .badge-info { color: var(--text-muted); }
+
+    .badge-confirmed {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success-green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+    }
+
+    .badge-likely-fp {
+      background: rgba(139, 92, 246, 0.15);
+      color: var(--purple-badge);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 0.75rem;
+      background: var(--bg-surface-elevated);
+      color: var(--text-muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .history-item {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .history-item:hover {
+      background: var(--bg-surface-elevated);
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.25rem;
+    }
+
+    .history-url {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 220px;
+    }
+
+    .history-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .alert {
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--danger-red);
+      color: #fca5a5;
+    }
+
+    .alert-success {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--success-green);
+      color: #6ee7b7;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">D</div>
+      <div>
+        <h1>DAST Engine</h1>
+      </div>
+      <span class="tag">Stage 4 · ML Triage</span>
+    </div>
+    <div id="live-indicator" style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--success-green);">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--success-green); display: inline-block;"></span>
+      System Ready
+    </div>
+  </header>
+
+  <main>
+    <!-- Left Column: Controls & Verification -->
+    <section>
+      <!-- New Scan Card -->
+      <div class="card">
+        <h2 class="card-title">New Security Scan</h2>
+        <form id="scan-form">
+          <div class="form-group">
+            <label for="target-url">Target Base URL</label>
+            <input type="text" id="target-url" placeholder="http://127.0.0.1:5000" required>
+          </div>
+
+          <div class="form-group">
+            <label for="scan-mode">Scan Mode</label>
+            <select id="scan-mode">
+              <option value="passive">Passive (Non-invasive headers & cookies)</option>
+              <option value="active">Active (CORS, Redirect, XSS Probes)</option>
+            </select>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="ml-triage" checked>
+            <label for="ml-triage">Enable ML False-Positive Triage</label>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="wordlist-discover">
+            <label for="wordlist-discover">Route Wordlist Discovery</label>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="fuzz-params">
+            <label for="fuzz-params">Fuzz Fallback Parameters</label>
+          </div>
+
+          <div style="margin-top: 1rem;">
+            <div class="collapsible-header" onclick="toggleAuthFields()">
+              <span>▶</span> Optional Authentication & Headers
+            </div>
+            <div id="auth-fields" style="display: none; padding-top: 0.5rem;">
+              <div class="form-group">
+                <label for="auth-header">Authorization Token / Bearer</label>
+                <input type="text" id="auth-header" placeholder="Bearer eyJhbGciOi...">
+              </div>
+              <div class="form-group">
+                <label for="cookie-str">Cookie Header</label>
+                <input type="text" id="cookie-str" placeholder="session=xyz123; token=abc">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top: 1rem;" id="start-scan-btn">
+            Launch Scan
+          </button>
+        </form>
+      </div>
+
+      <!-- Domain Verification Card -->
+      <div class="card">
+        <h2 class="card-title">
+          Domain Verification Gate
+        </h2>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+          External domains require ownership verification before running active scans.
+        </p>
+
+        <div id="verify-alert" class="alert"></div>
+
+        <div class="form-group">
+          <label for="verify-domain">External Domain / Hostname</label>
+          <input type="text" id="verify-domain" placeholder="example.com">
+        </div>
+
+        <div style="display: flex; gap: 0.5rem;">
+          <button type="button" class="btn btn-secondary" onclick="requestVerificationToken()">Request Token</button>
+          <button type="button" class="btn btn-primary" onclick="checkDomainVerification()">Verify Host</button>
+        </div>
+
+        <div id="token-box" style="display: none; margin-top: 1rem; background: var(--bg-surface-elevated); padding: 0.75rem; border-radius: 6px; font-size: 0.8rem;">
+          <div style="color: var(--text-muted); margin-bottom: 0.25rem;">Host this token at:</div>
+          <div id="token-url" style="color: var(--accent-cyan); word-break: break-all; margin-bottom: 0.5rem;"></div>
+          <div style="color: var(--text-muted); margin-bottom: 0.25rem;">Token string:</div>
+          <input type="text" id="token-val" readonly style="font-family: monospace;">
+        </div>
+      </div>
+
+      <!-- Scan History Card -->
+      <div class="card">
+        <h2 class="card-title">Recent Scans</h2>
+        <div id="history-list" style="max-height: 280px; overflow-y: auto;">
+          <div style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 1rem;">
+            Loading scan history...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Live Status & Findings -->
+    <section>
+      <div id="active-scan-panel" class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <div>
+            <h2 id="view-target" style="font-size: 1.25rem; font-weight: 700;">No Scan Selected</h2>
+            <div id="view-time" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Select a past scan or launch a new scan.</div>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <span id="view-verdict" class="badge badge-queued">IDLE</span>
+            <button id="download-btn" class="btn btn-secondary" style="width: auto; padding: 0.4rem 0.8rem; display: none;" onclick="downloadReport()">
+              Download JSON
+            </button>
+          </div>
+        </div>
+
+        <div id="scan-error-msg" class="alert alert-error" style="display: none;"></div>
+
+        <!-- KPI Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Probed Routes</div>
+            <div id="kpi-probed" class="stat-num">-</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Vulnerable</div>
+            <div id="kpi-vuln" class="stat-num">-</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">HIGH Flaws</div>
+            <div id="kpi-high" class="stat-num" style="color: var(--danger-red);">-</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">MEDIUM Flaws</div>
+            <div id="kpi-medium" class="stat-num" style="color: var(--warning-amber);">-</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">LOW Flaws</div>
+            <div id="kpi-low" class="stat-num" style="color: var(--accent-cyan);">-</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">ML Filtered FPs</div>
+            <div id="kpi-fp" class="stat-num" style="color: var(--purple-badge);">-</div>
+          </div>
+        </div>
+
+        <!-- Filterable Findings Table -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+          <h3 style="font-size: 0.95rem; font-weight: 600;">Audited Routes & Findings</h3>
+          <div class="filter-bar" style="margin-bottom: 0;">
+            <input type="text" id="route-search" placeholder="Filter routes..." style="width: 180px; padding: 0.4rem;" oninput="applyFilters()">
+            <select id="severity-filter" style="width: 120px; padding: 0.4rem;" onchange="applyFilters()">
+              <option value="ALL">All Status</option>
+              <option value="VULNERABLE">Vulnerable</option>
+              <option value="PASS">Pass</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="overflow-x: auto; border: 1px solid var(--border-color); border-radius: 8px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 50px;">#</th>
+                <th>Route</th>
+                <th style="width: 100px;">Status</th>
+                <th style="width: 90px;">Severity</th>
+                <th>Findings Details (with ML Triage Score)</th>
+              </tr>
+            </thead>
+            <tbody id="findings-table-body">
+              <tr>
+                <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                  No scan active. Launch a scan from the left panel to begin.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentScanId = null;
+    let pollInterval = null;
+    let currentScanData = null;
+
+    function toggleAuthFields() {
+      const el = document.getElementById("auth-fields");
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    async function fetchScanHistory() {
+      try {
+        const res = await fetch("/api/scans");
+        const scans = await res.json();
+        const list = document.getElementById("history-list");
+        if (!scans || scans.length === 0) {
+          list.innerHTML = `<div style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 1rem;">No scans yet.</div>`;
+          return;
+        }
+
+        list.innerHTML = scans.map(s => {
+          let badgeClass = "badge-queued";
+          if (s.verdict === "VULNERABLE") badgeClass = "badge-vulnerable";
+          else if (s.verdict === "SECURE") badgeClass = "badge-secure";
+          else if (s.verdict === "MIXED") badgeClass = "badge-mixed";
+          else if (s.status === "RUNNING") badgeClass = "badge-running";
+          else if (s.status === "FAILED") badgeClass = "badge-failed";
+
+          const dateStr = s.created_at ? new Date(s.created_at).toLocaleTimeString() : "";
+
+          return `
+            <div class="history-item" onclick="loadScanDetails('${s.id}')">
+              <div class="history-header">
+                <span class="history-url" title="${s.target_url}">${s.target_url}</span>
+                <span class="badge ${badgeClass}">${s.verdict || s.status}</span>
+              </div>
+              <div class="history-meta">
+                <span>Mode: ${s.mode}</span>
+                <span>Probed: ${s.probed_routes}</span>
+                <span>${dateStr}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        console.error("Failed to load scans", err);
+      }
+    }
+
+    async function loadScanDetails(scanId) {
+      currentScanId = scanId;
+      try {
+        const res = await fetch(`/api/scans/${scanId}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        currentScanData = data;
+        renderScanView(data);
+
+        if (data.status === "QUEUED" || data.status === "RUNNING") {
+          startPolling(scanId);
+        } else {
+          stopPolling();
+        }
+      } catch (err) {
+        console.error("Failed to load scan details", err);
+      }
+    }
+
+    function renderScanView(data) {
+      document.getElementById("view-target").innerText = data.target_url;
+      const createdStr = data.created_at ? new Date(data.created_at).toLocaleString() : "";
+      document.getElementById("view-time").innerText = `Scan ID: ${data.id} · Created: ${createdStr} · Mode: ${data.mode}`;
+
+      const verdictEl = document.getElementById("view-verdict");
+      verdictEl.className = "badge";
+      if (data.verdict === "VULNERABLE") verdictEl.classList.add("badge-vulnerable");
+      else if (data.verdict === "SECURE") verdictEl.classList.add("badge-secure");
+      else if (data.verdict === "MIXED") verdictEl.classList.add("badge-mixed");
+      else if (data.status === "RUNNING") verdictEl.classList.add("badge-running");
+      else if (data.status === "FAILED") verdictEl.classList.add("badge-failed");
+      else verdictEl.classList.add("badge-queued");
+      verdictEl.innerText = data.verdict || data.status;
+
+      const downloadBtn = document.getElementById("download-btn");
+      downloadBtn.style.display = data.status === "COMPLETED" ? "inline-flex" : "none";
+
+      const errBox = document.getElementById("scan-error-msg");
+      if (data.status === "FAILED" && data.error_message) {
+        errBox.innerText = `Scan Error: ${data.error_message}`;
+        errBox.style.display = "block";
+      } else {
+        errBox.style.display = "none";
+      }
+
+      document.getElementById("kpi-probed").innerText = data.probed_routes || 0;
+      document.getElementById("kpi-vuln").innerText = data.vulnerable_routes || 0;
+      document.getElementById("kpi-high").innerText = data.high_count || 0;
+      document.getElementById("kpi-medium").innerText = data.medium_count || 0;
+      document.getElementById("kpi-low").innerText = data.low_count || 0;
+      document.getElementById("kpi-fp").innerText = data.fp_filtered_count || 0;
+
+      renderFindingsTable(data.report ? data.report.routes : []);
+    }
+
+    function renderFindingsTable(routes) {
+      const tbody = document.getElementById("findings-table-body");
+      if (!routes || routes.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2rem;">No routes recorded for this scan.</td></tr>`;
+        return;
+      }
+
+      const search = document.getElementById("route-search").value.toLowerCase();
+      const sevFilter = document.getElementById("severity-filter").value;
+
+      const filtered = routes.filter(r => {
+        if (search && !r.endpoint.toLowerCase().includes(search)) return false;
+        if (sevFilter === "VULNERABLE" && r.status !== "VULNERABLE") return false;
+        if (sevFilter === "PASS" && r.status !== "PASS") return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">No routes matched filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r, idx) => {
+        let statusBadge = `<span style="color: var(--text-muted);">${r.status}</span>`;
+        if (r.status === "VULNERABLE") statusBadge = `<span style="color: var(--danger-red); font-weight: 700;">VULNERABLE</span>`;
+        else if (r.status === "PASS") statusBadge = `<span style="color: var(--success-green); font-weight: 600;">PASS</span>`;
+
+        let sevClass = "badge-info";
+        if (r.highest_severity === "HIGH") sevClass = "badge-high";
+        else if (r.highest_severity === "MEDIUM") sevClass = "badge-medium";
+        else if (r.highest_severity === "LOW") sevClass = "badge-low";
+
+        const findingsHtml = (r.findings && r.findings.length > 0)
+          ? r.findings.map(f => {
+              let fSevClass = "badge-info";
+              if (f.severity === "HIGH") fSevClass = "badge-high";
+              else if (f.severity === "MEDIUM") fSevClass = "badge-medium";
+              else if (f.severity === "LOW") fSevClass = "badge-low";
+
+              let triageBadge = "";
+              if (f.triage_status === "CONFIRMED") {
+                const confPct = f.confidence !== null ? `${(f.confidence * 100).toFixed(1)}%` : "N/A";
+                triageBadge = `<span class="badge-confirmed">CONFIRMED (${confPct})</span>`;
+              } else if (f.triage_status === "LIKELY_FP") {
+                const confPct = f.confidence !== null ? `${(f.confidence * 100).toFixed(1)}%` : "N/A";
+                triageBadge = `<span class="badge-likely-fp">LIKELY_FP (${confPct})</span>`;
+              }
+
+              const cwe = f.cwe ? `<span style="color: var(--text-muted);">(${f.cwe})</span>` : "";
+              return `
+                <div style="margin-bottom: 0.35rem; line-height: 1.4;">
+                  <span class="${fSevClass}">[${f.severity}]</span>
+                  ${triageBadge}
+                  <strong>${f.rule}</strong> ${cwe}:
+                  <span style="color: var(--text-muted);">${f.detail}</span>
+                </div>
+              `;
+            }).join("")
+          : `<span style="color: var(--text-muted); font-size: 0.8rem;">No vulnerabilities detected</span>`;
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td style="font-weight: 600; color: var(--accent-cyan); word-break: break-all;">${r.endpoint}</td>
+            <td>${statusBadge}</td>
+            <td><span class="${sevClass}">${r.highest_severity}</span></td>
+            <td>${findingsHtml}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function applyFilters() {
+      if (currentScanData && currentScanData.report) {
+        renderFindingsTable(currentScanData.report.routes);
+      }
+    }
+
+    function startPolling(scanId) {
+      stopPolling();
+      pollInterval = setInterval(async () => {
+        try {
+          const res = await fetch(`/api/scans/${scanId}`);
+          if (!res.ok) return;
+          const data = await res.json();
+          currentScanData = data;
+          renderScanView(data);
+          fetchScanHistory();
+          if (data.status === "COMPLETED" || data.status === "FAILED") {
+            stopPolling();
+          }
+        } catch (e) {
+          console.error("Polling error", e);
+        }
+      }, 2000);
+    }
+
+    function stopPolling() {
+      if (pollInterval) {
+        clearInterval(pollInterval);
+        pollInterval = null;
+      }
+    }
+
+    function downloadReport() {
+      if (currentScanId) {
+        window.open(`/api/scans/${currentScanId}/download`, "_blank");
+      }
+    }
+
+    // --- Launch Scan Form ---
+    document.getElementById("scan-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const targetUrl = document.getElementById("target-url").value.trim();
+      const mode = document.getElementById("scan-mode").value;
+      const mlTriage = document.getElementById("ml-triage").checked;
+      const wordlist = document.getElementById("wordlist-discover").checked;
+      const fuzzParams = document.getElementById("fuzz-params").checked;
+      const authHeader = document.getElementById("auth-header").value.trim() || null;
+      const cookieStr = document.getElementById("cookie-str").value.trim() || null;
+
+      try {
+        const res = await fetch("/api/scans", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            target_url: targetUrl,
+            mode: mode,
+            ml_triage: mlTriage,
+            wordlist: wordlist,
+            fuzz_params: fuzzParams,
+            auth_header: authHeader,
+            cookie: cookieStr,
+            concurrency: 15
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          alert(`Scan submission failed: ${data.detail || JSON.stringify(data)}`);
+          return;
+        }
+
+        fetchScanHistory();
+        loadScanDetails(data.scan_id);
+      } catch (err) {
+        alert(`Error starting scan: ${err}`);
+      }
+    });
+
+    // --- Domain Verification ---
+    async function requestVerificationToken() {
+      const domain = document.getElementById("verify-domain").value.trim();
+      const alertBox = document.getElementById("verify-alert");
+      if (!domain) {
+        alertBox.className = "alert alert-error";
+        alertBox.innerText = "Please enter a domain.";
+        alertBox.style.display = "block";
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/verify/request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ domain: domain })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alertBox.className = "alert alert-error";
+          alertBox.innerText = data.detail || "Request failed";
+          alertBox.style.display = "block";
+          return;
+        }
+
+        alertBox.className = "alert alert-success";
+        alertBox.innerText = "Verification token generated. Host it at the URL below:";
+        alertBox.style.display = "block";
+
+        document.getElementById("token-url").innerText = data.verification_url;
+        document.getElementById("token-val").value = data.token;
+        document.getElementById("token-box").style.display = "block";
+      } catch (err) {
+        alertBox.className = "alert alert-error";
+        alertBox.innerText = String(err);
+        alertBox.style.display = "block";
+      }
+    }
+
+    async function checkDomainVerification() {
+      const domain = document.getElementById("verify-domain").value.trim();
+      const alertBox = document.getElementById("verify-alert");
+      if (!domain) {
+        alertBox.className = "alert alert-error";
+        alertBox.innerText = "Please enter a domain.";
+        alertBox.style.display = "block";
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/verify/check", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ domain: domain })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alertBox.className = "alert alert-error";
+          alertBox.innerText = data.detail || "Verification failed";
+          alertBox.style.display = "block";
+          return;
+        }
+
+        alertBox.className = "alert alert-success";
+        alertBox.innerText = data.message || "Domain verified successfully!";
+        alertBox.style.display = "block";
+      } catch (err) {
+        alertBox.className = "alert alert-error";
+        alertBox.innerText = String(err);
+        alertBox.style.display = "block";
+      }
+    }
+
+    // Init load
+    fetchScanHistory();
+  </script>
+</body>
+</html>

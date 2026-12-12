@@ -1,0 +1,401 @@
+{
+  "metadata": {
+    "timestamp_iso": "2026-11-28T03:37:04.164057+00:00",
+    "timestamp_compact": "20261128_090704",
+    "compiler": "C:\\Program Files\\LLVM\\bin\\clang++.EXE",
+    "options": {
+      "port_mode": "arg",
+      "no_discover": false,
+      "wordlist": false,
+      "show_404": false,
+      "max_routes": 1000,
+      "timeout": 5.0,
+      "startup_timeout": 10.0,
+      "std": "c++17",
+      "cxxflags": "",
+      "libs": ""
+    }
+  },
+  "targets": [
+    {
+      "target_name": "custom_iot_gateway.cpp",
+      "source_file": "D:\\Tharun\\Python\\New dast\\test\\custom_iot_gateway.cpp",
+      "duration": 19.436,
+      "discovered_routes_count": 12,
+      "routes": [
+        {
+          "endpoint": "/",
+          "discovered_via": [
+            "static",
+            "root"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "127"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/api/telemetry",
+          "discovered_via": [
+            "static",
+            "crawler"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "60"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/api/sensors/temp",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "49"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/api/sensors/humidity",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "43"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/api/devices",
+          "discovered_via": [
+            "static",
+            "crawler"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "71"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "gateway_token=gw_tok_sec_101; Path=/; HttpOnly; Secure; SameSite=Strict"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/api/firmware/check",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "53"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/api/config/network",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "71"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/api/config/mqtt",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "47"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "mqtt_client=cl_insec_900; Path=/; HttpOnly; SameSite=Strict"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/api/logs/system",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "77"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/api/auth/logout",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "19"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "gateway_token=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/reboot",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "55"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "reboot_auth=rb_vuln_118; Path=/; Secure; SameSite=Strict"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/status",
+          "discovered_via": [
+            "static",
+            "crawler"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "44"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

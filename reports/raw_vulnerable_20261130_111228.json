@@ -1,0 +1,6993 @@
+{
+  "metadata": {
+    "timestamp_iso": "2026-11-30T05:42:28.457238+00:00",
+    "timestamp_compact": "20261130_111228",
+    "compiler": "C:\\Program Files\\LLVM\\bin\\clang++.EXE",
+    "options": {
+      "port_mode": "arg",
+      "mode": "passive",
+      "no_discover": false,
+      "wordlist": false,
+      "show_404": false,
+      "max_routes": 1000,
+      "timeout": 5.0,
+      "startup_timeout": 10.0,
+      "std": "c++17",
+      "cxxflags": "",
+      "libs": "",
+      "header": [],
+      "cookie": null
+    }
+  },
+  "targets": [
+    {
+      "target_name": "vulnerable.cpp",
+      "source_file": "D:\\Tharun\\Python\\New dast\\test\\vulnerable.cpp",
+      "duration": 0.942,
+      "discovered_routes_count": 205,
+      "routes": [
+        {
+          "endpoint": "/vuln/01",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "41"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "auth_sess=a1b2c3d4; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/02",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "42"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "remember_me=rem_98765; HttpOnly; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/03",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "41"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "refresh_tk=rf_334455; SameSite=Strict; Path=/auth"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/04",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "46"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Set-Cookie",
+              "active_sess=act_556677; HttpOnly; Secure; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/05",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "44"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "heartbeat_id=hb_778899; HttpOnly; Secure; SameSite=Lax; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/06",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "46"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "oauth_state=st_12345; HttpOnly; SameSite=None; Path=/oauth"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/07",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "35"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "profile_sid=prf_889900; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/08",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "35"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              ""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Set-Cookie",
+              "user_pref=theme_dark; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/09",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "30"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "cart_sess=crt_112233; HttpOnly; Secure; SameSite=Strict; Path=/cart"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/10",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "33"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "sniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "pay_intent=pi_998877; HttpOnly; Secure; SameSite=Strict; Path=/pay"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/11",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "38"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "receipt_id=rc_445566; HttpOnly; Secure; SameSite=Strict; Path=/receipt"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/12",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "35"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "ALLOWALL"
+            ],
+            [
+              "Set-Cookie",
+              "sec_level=high; HttpOnly; Secure; SameSite=Strict; Path=/security"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/13",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "50"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "access_tk=at_1111; HttpOnly; Secure; SameSite=Strict; Path=/api"
+            ],
+            [
+              "Set-Cookie",
+              "client_meta=cm_2222; Secure; SameSite=Strict; Path=/api"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/14",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "39"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "api_session=as_3333; HttpOnly; Secure; SameSite=Strict; Path=/api"
+            ],
+            [
+              "Set-Cookie",
+              "csrf_token=csrf_4444; HttpOnly; SameSite=Strict; Path=/api"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/15",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "38"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "admin_sid=adm_5555; Secure; SameSite=Strict; Path=/admin"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/16",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "43"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "admin_user_mgr=mgr_6666; HttpOnly; SameSite=Strict; Path=/admin"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/17",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "37"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "audit_viewer=aud_7777; Path=/admin/audit"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/18",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "38"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "dash_view=dv_8888; HttpOnly; Secure; SameSite=Strict; Path=/dashboard"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/19",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "42"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "analytics_sid=an_9999; HttpOnly; Secure; SameSite=Lax; Path=/dashboard"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/20",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "34"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/21",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "34"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/22",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "28"
+            ],
+            [
+              "Connection",
+              "close"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/23",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "42"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "bearer_tracker=bt_1010; Secure; SameSite=Strict; Path=/api"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/24",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "34"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "saml_relay=sml_2020; HttpOnly; SameSite=Strict; Path=/sso"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/25",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "36"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "mfa_ticket=mfa_3030; SameSite=Strict; Path=/mfa"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/26",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "38"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Set-Cookie",
+              "billing_scope=inv_4040; HttpOnly; SameSite=None; Path=/billing"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/27",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "33"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "sub_tier=pro_5050; HttpOnly; Secure; Path=/billing"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/28",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "39"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "support_agent=sup_6060; HttpOnly; Secure; SameSite=Strict; Path=/support"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/29",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "42"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "chat_session=cs_7070; HttpOnly; Secure; SameSite=Strict; Path=/chat"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/30",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "37"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Set-Cookie",
+              "order_vault=ord_8080; HttpOnly; Secure; SameSite=Strict; Path=/orders"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/31",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "44"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "INVALID_VALUE"
+            ],
+            [
+              "Set-Cookie",
+              "track_id=trk_9090; HttpOnly; Secure; SameSite=Strict; Path=/orders"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/32",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "38"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "search_filter=flt_0101; HttpOnly; Secure; SameSite=Strict; Path=/search"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/33",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "38"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "sse_auth=sse_1212; Secure; SameSite=Strict; Path=/notifications"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/34",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "41"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "notify_cfg=cfg_2323; HttpOnly; SameSite=Strict; Path=/notifications"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/35",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "34"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "export_job=exp_3434; Secure; Path=/export"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/36",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "39"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "import_job=imp_4545; HttpOnly; Path=/import"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/37",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "34"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "hook_auth=wh_5656; SameSite=Strict; Path=/webhooks"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/38",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "41"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "slack_link=slk_6767; HttpOnly; SameSite=Strict; Path=/integrations"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/39",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "42"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "gh_link=gh_7878; Secure; SameSite=Strict; Path=/integrations"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/40",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "38"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/41",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "43"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "gql_sess=gql_8989; Secure; SameSite=Strict; Path=/graphql"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/42",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "40"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "rest_v3_sid=rst_9090; HttpOnly; SameSite=Strict; Path=/api/v3"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/43",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "55"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "Set-Cookie",
+              "upload_ctx=upl_0102; HttpOnly; Secure; SameSite=Strict; Path=/upload"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/44",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "39"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "pwd_nonce=pn_1213; Secure; SameSite=Strict; Path=/password"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/45",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "38"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "email_ticket=em_2324; HttpOnly; SameSite=Strict; Path=/email"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/46",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "43"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              ""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/47",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "30"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "false"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/48",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "40"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Set-Cookie",
+              "raw_config=rc_3435; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/49",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "41"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "partner_scope=prt_4546; Secure; SameSite=Lax; Path=/partner"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/50",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "38"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "vendor_auth=vnd_5657; HttpOnly; SameSite=None; Path=/vendor"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/51",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "38"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "logout_token=lg_6768; HttpOnly; SameSite=Strict; Path=/logout"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/52",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "39"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "magic_auth=mg_7879; Secure; SameSite=Strict; Path=/magic"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/53",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "36"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "feedback_token=fb_8980; HttpOnly; Secure; SameSite=Strict; Path=/feedback"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/54",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "61"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/55",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "59"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/56",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "35"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "rotated_key=rk_9091; SameSite=Strict; Path=/keys"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/57",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "35"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "fin_auth=fa_0102; HttpOnly; Secure; SameSite=Strict; Path=/finance"
+            ],
+            [
+              "Set-Cookie",
+              "fin_tracker=ft_0304; Secure; SameSite=Strict; Path=/finance"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/58",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "40"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "comp_sess=cs_0506; HttpOnly; Secure; SameSite=Strict; Path=/compliance"
+            ],
+            [
+              "Set-Cookie",
+              "comp_log=cl_0708; HttpOnly; SameSite=Strict; Path=/compliance"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/59",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "41"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "backup_auth=bk_0910; HttpOnly; Secure; SameSite=Strict; Path=/backup"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/60",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "53"
+            ],
+            [
+              "Connection",
+              "close"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/",
+          "discovered_via": [
+            "root",
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "30"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/admin",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "36"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "adm_sess=adm_root_61; HttpOnly; Secure; SameSite=Strict; Path=/admin"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/admin/users",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "52"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "adm_usr_tok=adm_tok_62; HttpOnly; SameSite=Strict; Path=/admin/users"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/docs",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "38"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/openapi.json",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "71"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'none'"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/login",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "39"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "user_auth=uauth_65; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/profile",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "39"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Set-Cookie",
+              "profile_sess=prf_66; HttpOnly; SameSite=Strict; Path=/profile"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/dashboard",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "45"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Set-Cookie",
+              "dash_sid=dsh_67; HttpOnly; Secure; SameSite=Lax; Path=/dashboard"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/api/users",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "39"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "api_user_jwt=usr_68; HttpOnly; Secure; Path=/api/users"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/api/orders",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "41"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "order_tk=ord_69a; Secure; SameSite=Strict; Path=/api/orders"
+            ],
+            [
+              "Set-Cookie",
+              "cart_sync=ord_69b; HttpOnly; SameSite=Strict; Path=/api/orders"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/health",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "33"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              ""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/61",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "78"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "ALLOWALL"
+            ],
+            [
+              "Set-Cookie",
+              "safe_61=sf_61; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/62",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "79"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "hardened_62=h_62; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ],
+            [
+              "Set-Cookie",
+              "flawed_62=f_62; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/63",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "90"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "safe_63=sf_63; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/64",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "98"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Set-Cookie",
+              "raw_64=r_64; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/65",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 302,
+          "headers": [
+            [
+              "Content-Length",
+              "99"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Location",
+              "/login"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "redir_tk_65=rd_65; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/66",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 401,
+          "headers": [
+            [
+              "Content-Length",
+              "105"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "WWW-Authenticate",
+              "Bearer"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/67",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 403,
+          "headers": [
+            [
+              "Content-Length",
+              "109"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "block_tk_67=bk_67; HttpOnly; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/68",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 500,
+          "headers": [
+            [
+              "Content-Length",
+              "117"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "err_debug_68=dbg_68; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/69",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "104"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "edge_69=val; httponly=0; secure=0; SameSite=None; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/70",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "82"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "sess_70=tok_70; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/71",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "79"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Set-Cookie",
+              "cred_71=sec_71; HttpOnly; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/72",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "100"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "priv_72=pv_72; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/73",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "71"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "track_73=tr_73; HttpOnly; Secure; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/74",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "72"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "lax_sid_74=lx_74; HttpOnly; Secure; SameSite=Lax; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/75",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "98"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "cross_75=cr_75; HttpOnly; SameSite=None; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/76",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "86"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_76=sf_76; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/77",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "84"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              ""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_77=sf_77; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/78",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "85"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_78=sf_78; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/79",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "85"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "false"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_79=sf_79; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/80",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "78"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "safe_80=sf_80; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/81",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "78"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "ALLOWALL"
+            ],
+            [
+              "Set-Cookie",
+              "safe_81=sf_81; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/82",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "79"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "hardened_82=h_82; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ],
+            [
+              "Set-Cookie",
+              "flawed_82=f_82; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/83",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "90"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "safe_83=sf_83; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/84",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "98"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Set-Cookie",
+              "raw_84=r_84; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/85",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 302,
+          "headers": [
+            [
+              "Content-Length",
+              "99"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Location",
+              "/login"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "redir_tk_85=rd_85; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/86",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 401,
+          "headers": [
+            [
+              "Content-Length",
+              "105"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "WWW-Authenticate",
+              "Bearer"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/87",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 403,
+          "headers": [
+            [
+              "Content-Length",
+              "109"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "block_tk_87=bk_87; HttpOnly; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/88",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 500,
+          "headers": [
+            [
+              "Content-Length",
+              "117"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "err_debug_88=dbg_88; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/89",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "104"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "edge_89=val; httponly=0; secure=0; SameSite=None; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/90",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "82"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "sess_90=tok_90; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/91",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "79"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Set-Cookie",
+              "cred_91=sec_91; HttpOnly; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/92",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "100"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "priv_92=pv_92; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/93",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "71"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "track_93=tr_93; HttpOnly; Secure; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/94",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "72"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "lax_sid_94=lx_94; HttpOnly; Secure; SameSite=Lax; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/95",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "98"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "cross_95=cr_95; HttpOnly; SameSite=None; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/96",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "86"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_96=sf_96; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/97",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "84"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              ""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_97=sf_97; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/98",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "85"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_98=sf_98; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/99",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "85"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "false"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_99=sf_99; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/100",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "79"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "safe_100=sf_100; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/101",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "79"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "ALLOWALL"
+            ],
+            [
+              "Set-Cookie",
+              "safe_101=sf_101; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/102",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "80"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "hardened_102=h_102; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ],
+            [
+              "Set-Cookie",
+              "flawed_102=f_102; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/103",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "91"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "safe_103=sf_103; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/104",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "99"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Set-Cookie",
+              "raw_104=r_104; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/105",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 302,
+          "headers": [
+            [
+              "Content-Length",
+              "100"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Location",
+              "/login"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "redir_tk_105=rd_105; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/106",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 401,
+          "headers": [
+            [
+              "Content-Length",
+              "106"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "WWW-Authenticate",
+              "Bearer"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/107",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 403,
+          "headers": [
+            [
+              "Content-Length",
+              "110"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "block_tk_107=bk_107; HttpOnly; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/108",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 500,
+          "headers": [
+            [
+              "Content-Length",
+              "118"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "err_debug_108=dbg_108; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/109",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "105"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "edge_109=val; httponly=0; secure=0; SameSite=None; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/110",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "83"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "sess_110=tok_110; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/111",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "80"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Set-Cookie",
+              "cred_111=sec_111; HttpOnly; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/112",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "101"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "priv_112=pv_112; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/113",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "72"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "track_113=tr_113; HttpOnly; Secure; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/114",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "73"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "lax_sid_114=lx_114; HttpOnly; Secure; SameSite=Lax; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/115",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "99"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "cross_115=cr_115; HttpOnly; SameSite=None; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/116",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "87"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_116=sf_116; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/117",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "85"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              ""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_117=sf_117; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/118",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "86"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_118=sf_118; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/119",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "86"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "false"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_119=sf_119; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/120",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "79"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "safe_120=sf_120; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/121",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "79"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "ALLOWALL"
+            ],
+            [
+              "Set-Cookie",
+              "safe_121=sf_121; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/122",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "80"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "hardened_122=h_122; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ],
+            [
+              "Set-Cookie",
+              "flawed_122=f_122; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/123",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "91"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "safe_123=sf_123; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/124",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "99"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Set-Cookie",
+              "raw_124=r_124; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/125",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 302,
+          "headers": [
+            [
+              "Content-Length",
+              "100"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Location",
+              "/login"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "redir_tk_125=rd_125; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/126",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 401,
+          "headers": [
+            [
+              "Content-Length",
+              "106"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "WWW-Authenticate",
+              "Bearer"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/127",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 403,
+          "headers": [
+            [
+              "Content-Length",
+              "110"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "block_tk_127=bk_127; HttpOnly; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/128",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 500,
+          "headers": [
+            [
+              "Content-Length",
+              "118"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "err_debug_128=dbg_128; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/129",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "105"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "edge_129=val; httponly=0; secure=0; SameSite=None; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/130",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "83"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "sess_130=tok_130; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/131",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "80"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Set-Cookie",
+              "cred_131=sec_131; HttpOnly; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/132",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "101"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "priv_132=pv_132; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/133",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "72"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "track_133=tr_133; HttpOnly; Secure; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/134",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "73"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "lax_sid_134=lx_134; HttpOnly; Secure; SameSite=Lax; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/135",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "99"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "cross_135=cr_135; HttpOnly; SameSite=None; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/136",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "87"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_136=sf_136; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/137",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "85"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              ""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_137=sf_137; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/138",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "86"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_138=sf_138; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/139",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "86"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "false"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_139=sf_139; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/140",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "79"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "safe_140=sf_140; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/141",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "79"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "ALLOWALL"
+            ],
+            [
+              "Set-Cookie",
+              "safe_141=sf_141; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/142",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "80"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "hardened_142=h_142; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ],
+            [
+              "Set-Cookie",
+              "flawed_142=f_142; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/143",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "91"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "safe_143=sf_143; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/144",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "99"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Set-Cookie",
+              "raw_144=r_144; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/145",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 302,
+          "headers": [
+            [
+              "Content-Length",
+              "100"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Location",
+              "/login"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "redir_tk_145=rd_145; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/146",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 401,
+          "headers": [
+            [
+              "Content-Length",
+              "106"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "WWW-Authenticate",
+              "Bearer"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/147",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 403,
+          "headers": [
+            [
+              "Content-Length",
+              "110"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "block_tk_147=bk_147; HttpOnly; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/148",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 500,
+          "headers": [
+            [
+              "Content-Length",
+              "118"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "err_debug_148=dbg_148; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/149",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "105"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "edge_149=val; httponly=0; secure=0; SameSite=None; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/150",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "83"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "sess_150=tok_150; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/151",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "80"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Set-Cookie",
+              "cred_151=sec_151; HttpOnly; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/152",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "101"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "priv_152=pv_152; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/153",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "72"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "track_153=tr_153; HttpOnly; Secure; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/154",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "73"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "lax_sid_154=lx_154; HttpOnly; Secure; SameSite=Lax; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/155",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "99"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "cross_155=cr_155; HttpOnly; SameSite=None; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/156",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "87"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_156=sf_156; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/157",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "85"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              ""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_157=sf_157; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/158",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "86"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_158=sf_158; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/159",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "86"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "false"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_159=sf_159; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/160",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "79"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "safe_160=sf_160; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/161",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "79"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "ALLOWALL"
+            ],
+            [
+              "Set-Cookie",
+              "safe_161=sf_161; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/162",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "80"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "hardened_162=h_162; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ],
+            [
+              "Set-Cookie",
+              "flawed_162=f_162; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/163",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "91"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "safe_163=sf_163; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/164",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "99"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Set-Cookie",
+              "raw_164=r_164; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/165",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 302,
+          "headers": [
+            [
+              "Content-Length",
+              "100"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Location",
+              "/login"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "redir_tk_165=rd_165; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/166",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 401,
+          "headers": [
+            [
+              "Content-Length",
+              "106"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "WWW-Authenticate",
+              "Bearer"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/167",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 403,
+          "headers": [
+            [
+              "Content-Length",
+              "110"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "block_tk_167=bk_167; HttpOnly; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/168",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 500,
+          "headers": [
+            [
+              "Content-Length",
+              "118"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "err_debug_168=dbg_168; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/169",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "105"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "edge_169=val; httponly=0; secure=0; SameSite=None; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/170",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "83"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "sess_170=tok_170; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/171",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "80"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Set-Cookie",
+              "cred_171=sec_171; HttpOnly; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/172",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "101"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "priv_172=pv_172; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/173",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "72"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "track_173=tr_173; HttpOnly; Secure; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/174",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "73"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "lax_sid_174=lx_174; HttpOnly; Secure; SameSite=Lax; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/175",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "99"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "cross_175=cr_175; HttpOnly; SameSite=None; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/176",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "87"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_176=sf_176; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/177",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "85"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              ""
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_177=sf_177; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/178",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "86"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_178=sf_178; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/179",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "86"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "false"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "safe_179=sf_179; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/180",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "79"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "safe_180=sf_180; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/181",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "79"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "ALLOWALL"
+            ],
+            [
+              "Set-Cookie",
+              "safe_181=sf_181; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/182",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "80"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "hardened_182=h_182; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ],
+            [
+              "Set-Cookie",
+              "flawed_182=f_182; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/183",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "91"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "Set-Cookie",
+              "safe_183=sf_183; HttpOnly; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/184",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "99"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Set-Cookie",
+              "raw_184=r_184; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/185",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 302,
+          "headers": [
+            [
+              "Content-Length",
+              "100"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Location",
+              "/login"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "redir_tk_185=rd_185; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/186",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 401,
+          "headers": [
+            [
+              "Content-Length",
+              "106"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "WWW-Authenticate",
+              "Bearer"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/187",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 403,
+          "headers": [
+            [
+              "Content-Length",
+              "110"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "block_tk_187=bk_187; HttpOnly; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/188",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 500,
+          "headers": [
+            [
+              "Content-Length",
+              "118"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "err_debug_188=dbg_188; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/189",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "105"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "edge_189=val; httponly=0; secure=0; SameSite=None; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/190",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "83"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "sess_190=tok_190; Secure; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/191",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "80"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "SAMEORIGIN"
+            ],
+            [
+              "Set-Cookie",
+              "cred_191=sec_191; HttpOnly; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/192",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "101"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "priv_192=pv_192; SameSite=Strict; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/193",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "72"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "track_193=tr_193; HttpOnly; Secure; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        },
+        {
+          "endpoint": "/vuln/194",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "73"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "lax_sid_194=lx_194; HttpOnly; Secure; SameSite=Lax; Path=/"
+            ]
+          ],
+          "error": "",
+          "scheme": "http",
+          "active_probes": {}
+        }
+      ]
+    }
+  ]
+}

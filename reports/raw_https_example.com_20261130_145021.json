@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "timestamp_iso": "2026-11-30T09:20:25.709121+00:00",
+    "timestamp_compact": "20261130_145021",
+    "options": {
+      "mode": "passive",
+      "concurrency": 5,
+      "rate_limit": 0.0,
+      "timeout": 10.0,
+      "routes": [],
+      "routes_file": null,
+      "wordlist": false,
+      "no_discover": false,
+      "fuzz_params": false,
+      "openapi": null,
+      "header": [],
+      "cookie": null,
+      "max_routes": 1000
+    }
+  },
+  "targets": [
+    {
+      "target_name": "https://example.com",
+      "source_file": "https://example.com",
+      "duration": 1.042,
+      "discovered_routes_count": 1,
+      "routes": [
+        {
+          "endpoint": "/",
+          "discovered_via": [
+            "root"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 09:20:25 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Transfer-Encoding",
+              "chunked"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "last-modified",
+              "Thu, 26 Nov 2026 17:29:13 GMT"
+            ],
+            [
+              "allow",
+              "GET, HEAD"
+            ],
+            [
+              "Age",
+              "3540"
+            ],
+            [
+              "cf-cache-status",
+              "HIT"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "CF-RAY",
+              "a628c6ae79d9a8f6-MAA"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "body_length": 577,
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        }
+      ]
+    }
+  ]
+}

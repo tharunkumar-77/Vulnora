@@ -1,0 +1,373 @@
+{
+  "metadata": {
+    "timestamp_iso": "2026-11-27T18:07:43.448100+00:00",
+    "timestamp_compact": "20261127_233743",
+    "compiler": "C:\\Program Files\\LLVM\\bin\\clang++.EXE",
+    "options": {
+      "port_mode": "arg",
+      "no_discover": false,
+      "wordlist": false,
+      "show_404": false,
+      "max_routes": 1000,
+      "timeout": 5.0,
+      "startup_timeout": 10.0,
+      "std": "c++17",
+      "cxxflags": "",
+      "libs": ""
+    }
+  },
+  "targets": [
+    {
+      "target_name": "custom_healthcare_portal.cpp",
+      "source_file": "D:\\Tharun\\Python\\New dast\\test\\custom_healthcare_portal.cpp",
+      "duration": 2.748,
+      "discovered_routes_count": 12,
+      "routes": [
+        {
+          "endpoint": "/",
+          "discovered_via": [
+            "static",
+            "root"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "161"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/api/health",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "47"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/appointments/book",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "50"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "appt_cookie=ap_tok_332; Path=/; HttpOnly; Secure; SameSite=None"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/billing/invoices",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "58"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "invalid_val"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/doctors/schedule",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "54"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/emergency/contacts",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "50"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/lab-results/download",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "57"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "lab_auth=lab_sec_none_771; Path=/; SameSite=Strict"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/patients/records",
+          "discovered_via": [
+            "crawler",
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "63"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "patient_ehr=ehr_sensitive_9918; Path=/; Secure; SameSite=Strict"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/patients/search",
+          "discovered_via": [
+            "crawler",
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "74"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/prescriptions/active",
+          "discovered_via": [
+            "crawler",
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "62"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ],
+            [
+              "Set-Cookie",
+              "rx_token=rx_auth_val_2201; Path=/; HttpOnly; SameSite=Strict"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/telehealth/session",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "51"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "Content-Security-Policy",
+              "default-src 'self'"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "ALLOWALL"
+            ]
+          ],
+          "error": ""
+        },
+        {
+          "endpoint": "/vitals/history",
+          "discovered_via": [
+            "static"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Content-Length",
+              "64"
+            ],
+            [
+              "Connection",
+              "close"
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff"
+            ],
+            [
+              "X-Frame-Options",
+              "DENY"
+            ]
+          ],
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

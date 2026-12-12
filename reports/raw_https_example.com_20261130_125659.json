@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "timestamp_iso": "2026-11-30T07:26:59.308191+00:00",
+    "timestamp_compact": "20261130_125659",
+    "compiler": null,
+    "options": {
+      "mode": "passive",
+      "concurrency": 15,
+      "rate_limit": 0.0,
+      "openapi": null,
+      "fuzz_params": false,
+      "no_discover": true,
+      "wordlist": false,
+      "show_404": false,
+      "max_routes": 1000,
+      "timeout": 10.0,
+      "header": [],
+      "cookie": null
+    }
+  },
+  "targets": [
+    {
+      "target_name": "https://example.com",
+      "source_file": "https://example.com",
+      "duration": 0.537,
+      "discovered_routes_count": 1,
+      "routes": [
+        {
+          "endpoint": "/",
+          "discovered_via": [
+            "root"
+          ],
+          "status_code": 200,
+          "headers": [
+            [
+              "Date",
+              "Mon, 30 Nov 2026 07:27:00 GMT"
+            ],
+            [
+              "Content-Type",
+              "text/html; charset=utf-8"
+            ],
+            [
+              "Transfer-Encoding",
+              "chunked"
+            ],
+            [
+              "Connection",
+              "keep-alive"
+            ],
+            [
+              "Server",
+              "cloudflare"
+            ],
+            [
+              "last-modified",
+              "Wed, 25 Nov 2026 23:44:53 GMT"
+            ],
+            [
+              "allow",
+              "GET, HEAD"
+            ],
+            [
+              "Age",
+              "4463"
+            ],
+            [
+              "cf-cache-status",
+              "HIT"
+            ],
+            [
+              "Content-Encoding",
+              "br"
+            ],
+            [
+              "CF-RAY",
+              "a6282089dfb40b23-BOM"
+            ],
+            [
+              "alt-svc",
+              "h3=\":443\"; ma=86400"
+            ]
+          ],
+          "error": "",
+          "scheme": "https",
+          "active_probes": {},
+          "params": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "timestamp": "2026-11-30T06:28:21.920373+00:00",
+    "compiler": null,
+    "target_file": "https://example.com",
+    "options": {
+      "mode": "passive",
+      "no_discover": true,
+      "wordlist": false,
+      "show_404": false,
+      "max_routes": 1000,
+      "timeout": 10.0,
+      "header": [],
+      "cookie": null
+    },
+    "duration": 1.695
+  },
+  "summary": {
+    "verdict": "VULNERABLE",
+    "discovered_routes": 1,
+    "probed_routes": 1,
+    "pass": 0,
+    "vulnerable": 1,
+    "not_found": 0,
+    "error": 0,
+    "severity_counts": {
+      "HIGH": 0,
+      "MEDIUM": 3,
+      "LOW": 1
+    },
+    "cwe_counts": {
+      "CWE-319": 1
+    }
+  },
+  "routes": [
+    {
+      "endpoint": "/",
+      "discovered_via": [
+        "root"
+      ],
+      "status_code": 200,
+      "status": "VULNERABLE",
+      "highest_severity": "MEDIUM",
+      "cwe_ids": [
+        "CWE-319"
+      ],
+      "findings": [
+        {
+          "rule": "csp_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing Content-Security-Policy header"
+        },
+        {
+          "rule": "xcto_missing",
+          "cwe": null,
+          "severity": "LOW",
+          "detail": "Missing X-Content-Type-Options header"
+        },
+        {
+          "rule": "xfo_missing",
+          "cwe": null,
+          "severity": "MEDIUM",
+          "detail": "Missing X-Frame-Options header"
+        },
+        {
+          "rule": "hsts_missing",
+          "cwe": "CWE-319",
+          "severity": "MEDIUM",
+          "detail": "Missing Strict-Transport-Security header on HTTPS endpoint"
+        }
+      ],
+      "observed_headers": {
+        "Date": "Mon, 30 Nov 2026 06:28:23 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "keep-alive",
+        "Server": "cloudflare",
+        "last-modified": "Thu, 26 Nov 2026 17:29:13 GMT",
+        "allow": "GET, HEAD",
+        "Age": "7619",
+        "cf-cache-status": "HIT",
+        "Content-Encoding": "br",
+        "CF-RAY": "a627caacb9a6b8fe-MAA",
+        "alt-svc": "h3=\":443\"; ma=86400"
+      },
+      "set_cookies": [],
+      "error": "",
+      "display_s_no": 1
+    }
+  ],
+  "not_found": [],
+  "errors": []
+}
