@@ -14,7 +14,7 @@ The project received faculty feedback during my IIITDM internship and remains un
 - Endpoint discovery from HTML, robots.txt, sitemaps and OpenAPI/Swagger specifications.
 - Asynchronous HTTP probing with configurable concurrency and rate limits.
 - Modular active and passive security checks.
-- Random Forest confidence scoring for active findings; deterministic passive checks bypass ML.
+- Optional Random Forest scores with explicit model status and unchanged rule severity.
 - FastAPI dashboard, background scan jobs, SQLite history and JSON reports.
 - Web-service SSRF safeguards and external active-scan domain verification.
 - C++ test fixtures and OWASP Juice Shop benchmarking utilities.
@@ -72,9 +72,42 @@ Open http://127.0.0.1:8000. Use a separate authorized test application as the sc
 
 ## Machine learning and evaluation
 
-The current Random Forest triage model uses 16 contextual features. Its documented threshold is 0.55; low-confidence active findings are marked as likely false positives, not proven safe.
+### Triage data quality
 
-The November 2026 technical report records precision of 70.00%, recall of 77.78% and F1 of 73.68% for the Stage 4 model. These are reported experimental results, not independently reproduced here or guarantees of real-world performance.
+Run the offline check from the repository root. It prints JSON and leaves the CSV and model untouched.
+
+```bash
+python -m ml.train_triage --check-only
+```
+
+The original CSV has 34 unlabeled rows from two target identifiers. They represent 25 distinct records and 12 different input vectors. A record combines target, endpoint, the 16 existing features and the rule flag. Repeated observations count once. Conflicting labels block training. A successful check means the audit ran. Read the `blockers` array to see whether training can proceed.
+
+| Label | Meaning | Used for triage |
+| --- | --- | --- |
+| TP / FP | A reported finding was independently judged correct / incorrect | Yes |
+| TN / FN | No finding was reported | No |
+| UNLABELED | Missing or ambiguous reference evidence | No |
+
+The exporter keeps unmatched and ambiguous rows unlabeled. Supply reference annotations only for their corresponding application. Validate them before using them as ground truth. The rule flag and model score cannot establish a label.
+
+### Evaluation and model trust
+
+Training requires at least 40 distinct labeled findings, both classes and a separate `--validation` CSV containing both classes. The old 40-row bootstrap boundary now stops training instead of adding synthetic examples. This minimum cannot establish statistical reliability. The overlap check compares target strings ignoring case and trailing slashes. Check for aliases and related deployments separately.
+
+The trainer reports precision, recall, F1 and a confusion matrix on the held-out data at the existing 0.55 threshold. Matrix rows are actual classes and columns are predicted classes, ordered negative then positive. The historical technical report predates these checks. No performance measurement can be reproduced from the unlabeled CSV alone.
+
+New reports preserve every finding and its original severity. Passive checks show `RULE_ONLY`. Missing or incompatible models produce `UNSCORED`. A score below the threshold remains visible and cannot turn a failed route into a pass. The legacy filtered count stays zero in new reports.
+
+The bundled legacy joblib file is ignored. The optional local model path is `ml/triage_local.joblib`. Only configure `VULNORA_MODEL_SHA256` with the digest from a trusted local training run. Loading a joblib file can execute code. A matching hash confirms file identity, not safety or model quality.
+
+### Offline regression checks
+
+```bash
+python -m unittest discover -s tests -v
+node tests/dashboard_triage.js
+```
+
+The Python suite uses temporary fixtures. The optional Node.js check exercises dashboard rendering logic with a mock DOM.
 
 ## Repository layout
 

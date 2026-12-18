@@ -343,8 +343,13 @@ def print_target_summary(target_name, summary, duration=None):
     cwe_items = [f"{k}: {v}" for k, v in summary['cwe_counts'].items()]
     cwe_summary = ", ".join(cwe_items) if cwe_items else "None"
     print(f"Findings by CWE           : {cwe_summary}")
-    if "likely_fp_filtered" in summary and summary["likely_fp_filtered"] is not None:
-        print(f"ML Filtered False Positives: {summary['likely_fp_filtered']}")
+    if triage := summary.get("triage"):
+        counts = triage["counts"]
+        print(f"ML advisory ({triage['state']}): "
+              f"{counts['SCORED'] + counts['BELOW_THRESHOLD']} scored, "
+              f"{counts['UNSCORED']} unscored, {counts['RULE_ONLY']} rule-only")
+    elif summary.get("likely_fp_filtered"):
+        print(f"Legacy report, filtered findings: {summary['likely_fp_filtered']}")
     if duration is not None:
         print(f"Duration                  : {duration:.3f}s")
     print(bold("-" * 45) + "\n")
@@ -366,18 +371,20 @@ def audit_target_evidence(target_evidence, enable_ml_triage=False):
     vuln_count = 0
     not_found_count = 0
     error_count = 0
-    likely_fp_count = 0
+    triage_counts = {"SCORED": 0, "BELOW_THRESHOLD": 0, "UNSCORED": 0, "RULE_ONLY": 0}
 
     severity_counts = {"HIGH": 0, "MEDIUM": 0, "LOW": 0}
     cwe_counts = {}
 
     triage_engine = None
+    triage_state = "disabled"
     if enable_ml_triage:
         try:
             from ml.triage import TriageEngine
             triage_engine = TriageEngine()
-        except Exception as e:
-            triage_engine = None
+            triage_state = triage_engine.state
+        except ImportError:
+            triage_state = "unavailable"
 
     for r in raw_routes:
         endpoint = r.get("endpoint", "")
@@ -410,8 +417,7 @@ def audit_target_evidence(target_evidence, enable_ml_triage=False):
             if triage_engine and findings:
                 for f in findings:
                     triage_engine.score_finding(f, r)
-                    if f.get("triage_status") == "LIKELY_FP":
-                        likely_fp_count += 1
+                    triage_counts[f["triage_status"]] += 1
 
             actionable_findings = [f for f in findings if f.get("severity") in ("HIGH", "MEDIUM", "LOW")]
 
@@ -477,7 +483,11 @@ def audit_target_evidence(target_evidence, enable_ml_triage=False):
         "vulnerable": vuln_count,
         "not_found": not_found_count,
         "error": error_count,
-        "likely_fp_filtered": likely_fp_count if enable_ml_triage else 0,
+        "likely_fp_filtered": 0,  # Compatibility with older clients and ScanJob records.
+        "triage": {
+            "state": triage_state,
+            "counts": triage_counts,
+        },
         "severity_counts": severity_counts,
         "cwe_counts": cwe_counts
     }

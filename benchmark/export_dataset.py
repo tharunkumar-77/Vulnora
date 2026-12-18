@@ -27,21 +27,25 @@ def categorize_content_type(ct_str):
     return "other"
 
 
-def match_ground_truth(endpoint, rule_name, ground_truth):
+def reviewed_label(endpoint, rule, cwe, ground_truth, triggered):
+    """Absence of an annotation is not evidence of a negative label."""
     if not ground_truth:
-        return None
+        return "UNLABELED"
 
-    for ef in ground_truth.get("expected_findings", []):
-        if ef.get("endpoint") == endpoint:
-            if ef.get("rule") == rule_name or ef.get("rule_or_cwe") == rule_name:
-                return "expected"
+    def matches(entries):
+        return any(
+            entry.get("endpoint") == endpoint
+            and any(entry.get(key) in (rule, cwe) for key in ("rule", "rule_or_cwe", "cwe"))
+            for entry in entries
+        )
 
-    for en in ground_truth.get("expected_negatives", []):
-        if en.get("endpoint") == endpoint:
-            if en.get("rule") == rule_name or en.get("rule_or_cwe") == rule_name:
-                return "negative_trap"
-
-    return "unmodeled"
+    positive = matches(ground_truth.get("expected_findings", []))
+    negative = matches(ground_truth.get("expected_negatives", []))
+    if positive == negative:
+        return "UNLABELED"
+    if positive:
+        return "TP" if triggered else "FN"
+    return "FP" if triggered else "TN"
 
 
 def process_raw_file(file_path, ground_truth=None):
@@ -87,16 +91,9 @@ def process_raw_file(file_path, ground_truth=None):
 
                 rule_triggered = 1 if (acao_reflected or (acao == "*" and acac_true)) else 0
 
-                label = "UNLABELED"
-                if ground_truth:
-                    gt_status = match_ground_truth(endpoint, "cors_arbitrary_origin_credentials", ground_truth) or \
-                                match_ground_truth(endpoint, "CWE-942", ground_truth)
-                    if gt_status == "expected":
-                        label = "TP" if rule_triggered else "FN"
-                    elif gt_status == "negative_trap":
-                        label = "FP" if rule_triggered else "TN"
-                    else:
-                        label = "FP" if rule_triggered else "TN"
+                label = reviewed_label(
+                    endpoint, "cors_arbitrary_origin_credentials", "CWE-942", ground_truth, rule_triggered
+                )
 
                 rows.append({
                     "target": target_name,
@@ -129,16 +126,9 @@ def process_raw_file(file_path, ground_truth=None):
 
                 rule_triggered = 1 if (probe_status in (301, 302, 303, 307, 308) and loc_match) else 0
 
-                label = "UNLABELED"
-                if ground_truth:
-                    gt_status = match_ground_truth(endpoint, "open_redirect", ground_truth) or \
-                                match_ground_truth(endpoint, "CWE-601", ground_truth)
-                    if gt_status == "expected":
-                        label = "TP" if rule_triggered else "FN"
-                    elif gt_status == "negative_trap":
-                        label = "FP" if rule_triggered else "TN"
-                    else:
-                        label = "FP" if rule_triggered else "TN"
+                label = reviewed_label(
+                    endpoint, "open_redirect", "CWE-601", ground_truth, rule_triggered
+                )
 
                 rows.append({
                     "target": target_name,
@@ -171,16 +161,9 @@ def process_raw_file(file_path, ground_truth=None):
                 has_dangerous = ("<" in unescaped) or ('"' in unescaped and "'" in unescaped)
                 rule_triggered = 1 if (item_ct == "html" and token_ref and has_dangerous) else 0
 
-                label = "UNLABELED"
-                if ground_truth:
-                    gt_status = match_ground_truth(endpoint, "reflected_xss", ground_truth) or \
-                                match_ground_truth(endpoint, "CWE-79", ground_truth)
-                    if gt_status == "expected":
-                        label = "TP" if rule_triggered else "FN"
-                    elif gt_status == "negative_trap":
-                        label = "FP" if rule_triggered else "TN"
-                    else:
-                        label = "FP" if rule_triggered else "TN"
+                label = reviewed_label(
+                    endpoint, "reflected_xss", "CWE-79", ground_truth, rule_triggered
+                )
 
                 rows.append({
                     "target": target_name,

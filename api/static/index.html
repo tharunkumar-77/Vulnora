@@ -255,16 +255,14 @@
     .badge-low { color: var(--accent-cyan); font-weight: 700; }
     .badge-info { color: var(--text-muted); }
 
-    .badge-confirmed {
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--success-green);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 0.15rem 0.4rem;
-      border-radius: 4px;
-      font-size: 0.7rem;
+    #triage-note {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
     }
 
-    .badge-likely-fp {
+    .badge-advisory {
       background: rgba(139, 92, 246, 0.15);
       color: var(--purple-badge);
       border: 1px solid rgba(139, 92, 246, 0.3);
@@ -402,7 +400,7 @@
 
           <div class="checkbox-group">
             <input type="checkbox" id="ml-triage" checked>
-            <label for="ml-triage">Enable ML False-Positive Triage</label>
+            <label for="ml-triage">Show advisory ML scores</label>
           </div>
 
           <div class="checkbox-group">
@@ -518,10 +516,12 @@
             <div id="kpi-low" class="stat-num" style="color: var(--accent-cyan);">-</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">ML Filtered FPs</div>
-            <div id="kpi-fp" class="stat-num" style="color: var(--purple-badge);">-</div>
+            <div class="stat-label">ML scored</div>
+            <div id="kpi-scored" class="stat-num" style="color: var(--purple-badge);">-</div>
           </div>
         </div>
+
+        <p id="triage-note" role="status"></p>
 
         <!-- Filterable Findings Table -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
@@ -544,7 +544,7 @@
                 <th>Route</th>
                 <th style="width: 100px;">Status</th>
                 <th style="width: 90px;">Severity</th>
-                <th>Findings Details (with ML Triage Score)</th>
+                <th>Findings and ML notes</th>
               </tr>
             </thead>
             <tbody id="findings-table-body">
@@ -570,6 +570,52 @@
       el.style.display = el.style.display === "none" ? "block" : "none";
     }
 
+    function escapeText(value) {
+      const span = document.createElement("span");
+      span.textContent = String(value ?? "");
+      return span.innerHTML;
+    }
+
+    function renderTriage(data) {
+      const triage = data.report?.summary?.triage;
+      const note = document.getElementById("triage-note");
+      const kpi = document.getElementById("kpi-scored");
+      kpi.textContent = "—";
+      note.textContent = "";
+      if (!triage) {
+        if (data.report) note.textContent = `Legacy report · ${data.fp_filtered_count || 0} findings filtered by the previous model.`;
+        return;
+      }
+      const reasons = {
+        disabled: "ML disabled",
+        not_configured: "No trusted model configured",
+        unavailable: "Model unavailable",
+        digest_mismatch: "Model checksum mismatch",
+        incompatible: "Incompatible model",
+        invalid_model: "Invalid model",
+        ready: "Advisory scores only"
+      };
+      const counts = triage.counts;
+      const scored = counts.SCORED + counts.BELOW_THRESHOLD;
+      if (triage.state !== "disabled") kpi.textContent = String(scored);
+      const summary = triage.state === "disabled" ? "" :
+        ` · ${counts.UNSCORED} unscored · ${counts.RULE_ONLY} rule-only`;
+      note.textContent = `${reasons[triage.state] || "ML unavailable"}${summary}. Original severity preserved.`;
+    }
+
+    function triageLabel(finding) {
+      const score = Number.isFinite(finding.confidence) ? ` · ${(finding.confidence * 100).toFixed(1)}%` : "";
+      switch (finding.triage_status) {
+        case "RULE_ONLY": return "Rule only";
+        case "UNSCORED": return finding.triage_source === "scoring_error" ? "Score unavailable" : "Unscored";
+        case "SCORED": return "ML score" + score;
+        case "BELOW_THRESHOLD": return "Below threshold" + score;
+        case "CONFIRMED": return "Legacy confirmed" + score;
+        case "LIKELY_FP": return "Legacy likely FP" + score;
+        default: return "";
+      }
+    }
+
     async function fetchScanHistory() {
       try {
         const res = await fetch("/api/scans");
@@ -580,7 +626,7 @@
           return;
         }
 
-        list.innerHTML = scans.map(s => {
+        list.innerHTML = scans.map((s, index) => {
           let badgeClass = "badge-queued";
           if (s.verdict === "VULNERABLE") badgeClass = "badge-vulnerable";
           else if (s.verdict === "SECURE") badgeClass = "badge-secure";
@@ -591,19 +637,22 @@
           const dateStr = s.created_at ? new Date(s.created_at).toLocaleTimeString() : "";
 
           return `
-            <div class="history-item" onclick="loadScanDetails('${s.id}')">
+            <div class="history-item" data-index="${index}">
               <div class="history-header">
-                <span class="history-url" title="${s.target_url}">${s.target_url}</span>
-                <span class="badge ${badgeClass}">${s.verdict || s.status}</span>
+                <span class="history-url">${escapeText(s.target_url)}</span>
+                <span class="badge ${badgeClass}">${escapeText(s.verdict || s.status)}</span>
               </div>
               <div class="history-meta">
-                <span>Mode: ${s.mode}</span>
-                <span>Probed: ${s.probed_routes}</span>
+                <span>Mode: ${escapeText(s.mode)}</span>
+                <span>Probed: ${escapeText(s.probed_routes)}</span>
                 <span>${dateStr}</span>
               </div>
             </div>
           `;
         }).join("");
+        list.querySelectorAll(".history-item").forEach(item => {
+          item.addEventListener("click", () => loadScanDetails(scans[item.dataset.index].id));
+        });
       } catch (err) {
         console.error("Failed to load scans", err);
       }
@@ -659,7 +708,7 @@
       document.getElementById("kpi-high").innerText = data.high_count || 0;
       document.getElementById("kpi-medium").innerText = data.medium_count || 0;
       document.getElementById("kpi-low").innerText = data.low_count || 0;
-      document.getElementById("kpi-fp").innerText = data.fp_filtered_count || 0;
+      renderTriage(data);
 
       renderFindingsTable(data.report ? data.report.routes : []);
     }
@@ -687,7 +736,7 @@
       }
 
       tbody.innerHTML = filtered.map((r, idx) => {
-        let statusBadge = `<span style="color: var(--text-muted);">${r.status}</span>`;
+        let statusBadge = `<span style="color: var(--text-muted);">${escapeText(r.status)}</span>`;
         if (r.status === "VULNERABLE") statusBadge = `<span style="color: var(--danger-red); font-weight: 700;">VULNERABLE</span>`;
         else if (r.status === "PASS") statusBadge = `<span style="color: var(--success-green); font-weight: 600;">PASS</span>`;
 
@@ -703,22 +752,15 @@
               else if (f.severity === "MEDIUM") fSevClass = "badge-medium";
               else if (f.severity === "LOW") fSevClass = "badge-low";
 
-              let triageBadge = "";
-              if (f.triage_status === "CONFIRMED") {
-                const confPct = f.confidence !== null ? `${(f.confidence * 100).toFixed(1)}%` : "N/A";
-                triageBadge = `<span class="badge-confirmed">CONFIRMED (${confPct})</span>`;
-              } else if (f.triage_status === "LIKELY_FP") {
-                const confPct = f.confidence !== null ? `${(f.confidence * 100).toFixed(1)}%` : "N/A";
-                triageBadge = `<span class="badge-likely-fp">LIKELY_FP (${confPct})</span>`;
-              }
-
-              const cwe = f.cwe ? `<span style="color: var(--text-muted);">(${f.cwe})</span>` : "";
+              const label = triageLabel(f);
+              const triageBadge = label ? `<span class="badge-advisory">${label}</span>` : "";
+              const cwe = f.cwe ? `<span style="color: var(--text-muted);">(${escapeText(f.cwe)})</span>` : "";
               return `
                 <div style="margin-bottom: 0.35rem; line-height: 1.4;">
-                  <span class="${fSevClass}">[${f.severity}]</span>
+                  <span class="${fSevClass}">[${escapeText(f.severity)}]</span>
                   ${triageBadge}
-                  <strong>${f.rule}</strong> ${cwe}:
-                  <span style="color: var(--text-muted);">${f.detail}</span>
+                  <strong>${escapeText(f.rule)}</strong> ${cwe}:
+                  <span style="color: var(--text-muted);">${escapeText(f.detail)}</span>
                 </div>
               `;
             }).join("")
@@ -727,9 +769,9 @@
         return `
           <tr>
             <td>${idx + 1}</td>
-            <td style="font-weight: 600; color: var(--accent-cyan); word-break: break-all;">${r.endpoint}</td>
+            <td style="font-weight: 600; color: var(--accent-cyan); word-break: break-all;">${escapeText(r.endpoint)}</td>
             <td>${statusBadge}</td>
-            <td><span class="${sevClass}">${r.highest_severity}</span></td>
+            <td><span class="${sevClass}">${escapeText(r.highest_severity)}</span></td>
             <td>${findingsHtml}</td>
           </tr>
         `;

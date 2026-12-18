@@ -1,22 +1,16 @@
-"""
-ml/triage.py - Machine learning triage engine for scoring DAST vulnerability findings.
-Applies deterministic bypass for passive checks and ML scoring for active probes.
-"""
-
-import sys
+"""Advisory annotations only. Scoring never changes the audit evidence or severity."""
+import hashlib
+import io
+import math
+import os
 from pathlib import Path
 
-project_root = Path(__file__).resolve().parent.parent
-if str(project_root) not in sys.path:
-    sys.path.insert(0, str(project_root))
+from ml.features import FEATURE_COLUMNS, extract_finding_features
 
-from typing import Any, Dict, Optional
-import joblib
+MODEL_PATH = Path(__file__).with_name("triage_local.joblib")
+SCHEMA = 2
+THRESHOLD = 0.55
 
-from ml.features import extract_finding_features
-
-
-PASSIVE_RULE_PREFIXES = ("cookie_", "csp_", "xcto_", "xfo_", "hsts_")
 ACTIVE_RULES = {
     "cors_arbitrary_origin_credentials",
     "cors_arbitrary_origin",
@@ -28,94 +22,57 @@ ACTIVE_CWES = {"CWE-942", "CWE-601", "CWE-79"}
 
 
 class TriageEngine:
-    """
-    ML Triage Engine that annotates vulnerability findings with confidence scores
-    and triage status, filtering likely false positives while preserving deterministic
-    rules for passive header and cookie checks.
-    """
+    """Load only a locally trusted model and abstain on failures."""
 
-    def __init__(self, model_path: str = "ml/triage_model.joblib", threshold: float = 0.55):
+    def __init__(self, model_path=MODEL_PATH):
         self.model_path = Path(model_path)
-        self.threshold = threshold
-        self.model: Optional[Any] = None
-        self.feature_columns: Optional[list] = None
-        self._load_model()
+        self.model = None
+        self.threshold = THRESHOLD
+        self.state = self._load_model()
 
-    def _load_model(self) -> None:
-        if not self.model_path.is_file():
-            self.model = None
-            return
-
+    def _load_model(self):
+        # joblib uses pickle. Verify exactly the bytes to deserialize against an
+        # operator-provided digest, never a checksum shipped with the artifact.
+        expected = os.environ.get("VULNORA_MODEL_SHA256", "").strip().lower()
+        if not expected:
+            return "not_configured"
         try:
-            artifact = joblib.load(self.model_path)
-            if isinstance(artifact, dict):
-                self.model = artifact.get("model")
-                self.feature_columns = artifact.get("feature_columns")
-                self.threshold = artifact.get("threshold", self.threshold)
-            else:
-                self.model = artifact
+            payload = self.model_path.read_bytes()
+        except OSError:
+            return "unavailable"
+        if hashlib.sha256(payload).hexdigest() != expected:
+            return "digest_mismatch"
+        try:
+            import joblib
+
+            artifact = joblib.load(io.BytesIO(payload))
+            model = artifact["model"]
+            if (artifact["schema"] != SCHEMA or artifact["feature_columns"] != FEATURE_COLUMNS
+                    or artifact["threshold"] != THRESHOLD or artifact["data_audit"]["blockers"]
+                    or model.n_features_in_ != len(FEATURE_COLUMNS)
+                    or list(model.classes_) != [0, 1]):
+                return "incompatible"
+            self.model = model
         except Exception:
-            self.model = None
+            return "invalid_model"
+        return "ready"
 
-    def is_passive_finding(self, finding: Dict[str, Any]) -> bool:
-        rule = str(finding.get("rule", ""))
-        cwe = str(finding.get("cwe", ""))
+    def is_passive_finding(self, finding):
+        return finding.get("rule") not in ACTIVE_RULES and finding.get("cwe") not in ACTIVE_CWES
 
-        if rule in ACTIVE_RULES or cwe in ACTIVE_CWES:
-            return False
-        for prefix in PASSIVE_RULE_PREFIXES:
-            if rule.startswith(prefix):
-                return True
-        return True
-
-    def score_finding(self, finding: Dict[str, Any], route_evidence: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Score a finding against route evidence.
-        - Deterministic bypass for passive checks: confidence=1.0, status="CONFIRMED".
-        - ML scoring for active checks: confidence >= 0.55 -> CONFIRMED, < 0.55 -> LIKELY_FP.
-        - Graceful fallback to UNSCORED if model is missing.
-        """
-        # 1. Deterministic bypass for passive checks
+    def score_finding(self, finding, route_evidence):
+        finding.setdefault("original_severity", finding.get("severity"))
+        finding.update(confidence=None, triage_status="UNSCORED", triage_source=self.state)
         if self.is_passive_finding(finding):
-            finding["confidence"] = 1.0
-            finding["triage_status"] = "CONFIRMED"
-            finding["triage_source"] = "deterministic"
-            finding.setdefault("original_severity", finding.get("severity", "LOW"))
-            return finding
-
-        # 2. Active checks scoring
-        original_sev = finding.get("severity", "LOW")
-        finding.setdefault("original_severity", original_sev)
-
-        if self.model is None:
-            finding["confidence"] = None
-            finding["triage_status"] = "UNSCORED"
-            finding["triage_source"] = "unscored"
-            return finding
-
-        try:
-            vec = extract_finding_features(finding, route_evidence)
-            probs = self.model.predict_proba([vec])[0]
-
-            if hasattr(self.model, "classes_") and 1 in self.model.classes_:
-                class_idx = list(self.model.classes_).index(1)
-                prob_tp = float(probs[class_idx])
-            else:
-                prob_tp = float(probs[1]) if len(probs) > 1 else float(probs[0])
-
-            confidence = round(prob_tp, 4)
-            finding["confidence"] = confidence
-            finding["triage_source"] = "ml"
-
-            if confidence >= self.threshold:
-                finding["triage_status"] = "CONFIRMED"
-            else:
-                finding["triage_status"] = "LIKELY_FP"
-                finding["severity"] = "INFO"
-
-        except Exception as e:
-            finding["confidence"] = None
-            finding["triage_status"] = "UNSCORED"
-            finding["triage_source"] = f"error: {e}"
-
+            finding.update(triage_status="RULE_ONLY", triage_source="deterministic")
+        elif self.model is not None:
+            try:
+                vector = extract_finding_features(finding, route_evidence)
+                score = float(self.model.predict_proba([vector])[0][1])
+                if not math.isfinite(score) or not 0 <= score <= 1:
+                    raise ValueError("invalid probability")
+                finding.update(confidence=score, triage_source="ml",
+                               triage_status="SCORED" if score >= self.threshold else "BELOW_THRESHOLD")
+            except Exception:
+                finding["triage_source"] = "scoring_error"
         return finding
